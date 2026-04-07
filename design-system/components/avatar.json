@@ -1,0 +1,64 @@
+{
+  "name": "Avatar",
+  "description": "사용자 프로필을 표시하는 아바타 컴포넌트",
+  "intent": "현재 로그인된 사용자를 시각적으로 식별한다",
+  "variants": {
+    "image": {
+      "description": "프로필 이미지가 있는 경우"
+    },
+    "initial": {
+      "description": "이미지 없이 이니셜 표시 (김영 → 김)",
+      "tokens": {
+        "background": "primary.normal",
+        "text": "static.white",
+        "typography": "body.sm.semibold"
+      }
+    }
+  },
+  "sizes": {
+    "small": { "size": 28, "typography": "caption.sm.semibold" },
+    "medium": { "size": 36, "typography": "caption.md.semibold" },
+    "large": { "size": 44, "typography": "body.md.semibold" }
+  },
+  "anatomy": {
+    "container": {
+      "radius": "radius.full",
+      "overflow": "hidden"
+    }
+  },
+  "sub-components": {
+    "notification-bell": {
+      "description": "알림 벨 아이콘 + 카운트 배지",
+      "tokens": {
+        "icon": "label.neutral",
+        "icon-hover": "label.normal",
+        "count-badge": {
+          "background": "status.error",
+          "text": "static.white",
+          "typography": "caption.sm.bold",
+          "radius": "radius.full",
+          "minSize": 18,
+          "position": "top-right",
+          "offset": -4
+        }
+      }
+    },
+    "user-menu-trigger": {
+      "description": "아바타 + 드롭다운 화살표",
+      "tokens": {
+        "arrow": "label.alternative",
+        "gap": "spacing.xxs"
+      }
+    }
+  },
+  "constraints": [
+    {
+      "rule": "카운트 배지는 99 초과 시 '99+' 표시",
+      "rationale": "3자리 이상은 배지 크기를 과도하게 키운다"
+    },
+    {
+      "rule": "이니셜 아바타의 배경색은 사용자별 고정 — primary 또는 accent 컬러 순환",
+      "rationale": "같은 사용자는 항상 같은 색으로 식별 가능해야 한다"
+    }
+  ]
+}

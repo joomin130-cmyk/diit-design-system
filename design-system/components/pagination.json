@@ -1,0 +1,45 @@
+{
+  "name": "Pagination",
+  "description": "다중 페이지 데이터의 페이지 이동 컴포넌트",
+  "intent": "대량 데이터를 페이지 단위로 탐색할 수 있게 한다",
+  "tokens": {
+    "page": {
+      "default": { "text": "label.neutral", "background": "transparent" },
+      "hover": { "text": "label.normal", "background": "fill.normal" },
+      "active": { "text": "primary.normal", "background": "primary.normal", "textOverride": "static.white" },
+      "typography": "body.sm.medium"
+    },
+    "nav-arrow": {
+      "default": "label.alternative",
+      "hover": "label.normal",
+      "disabled": "label.disable"
+    }
+  },
+  "anatomy": {
+    "container": {
+      "layout": "horizontal",
+      "gap": "spacing.xxs",
+      "alignment": "center",
+      "padding": { "vertical": "spacing.md" }
+    },
+    "page-button": {
+      "size": 36,
+      "radius": "radius.sm",
+      "alignment": "center"
+    },
+    "nav-button": {
+      "size": 36,
+      "icon-size": 16
+    }
+  },
+  "constraints": [
+    {
+      "rule": "표시 페이지 수는 최대 7개 — 초과 시 말줄임(...) 사용",
+      "rationale": "페이지 번호가 너무 많으면 탐색이 비효율적이다"
+    },
+    {
+      "rule": "active 페이지는 primary.normal 배경 + static.white 텍스트",
+      "rationale": "현재 페이지를 명확히 식별"
+    }
+  ]
+}

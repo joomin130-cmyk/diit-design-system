@@ -1,0 +1,739 @@
+{
+  "fontFamily": "Pretendard",
+  "roles": {
+    "heading.display": {
+      "defaultWeight": "bold",
+      "tokens": {
+        "light": {
+          "name": "heading.display.light",
+          "value": {
+            "fontSize": 30,
+            "lineHeight": 40,
+            "fontFamily": "Pretendard",
+            "fontWeight": 300
+          },
+          "role": "heading.display.light",
+          "rationale": "페이지 최상위 제목. Light — 우아하고 가벼운 인상이 필요할 때",
+          "constraints": {
+            "usage": "페이지당 최대 1개"
+          },
+          "typography_source": "typography-1.light"
+        },
+        "regular": {
+          "name": "heading.display.regular",
+          "value": {
+            "fontSize": 30,
+            "lineHeight": 40,
+            "fontFamily": "Pretendard",
+            "fontWeight": 400
+          },
+          "role": "heading.display.regular",
+          "rationale": "페이지 최상위 제목. Regular — 편안한 톤의 제목",
+          "constraints": {
+            "usage": "페이지당 최대 1개"
+          },
+          "typography_source": "typography-1.regular"
+        },
+        "medium": {
+          "name": "heading.display.medium",
+          "value": {
+            "fontSize": 30,
+            "lineHeight": 40,
+            "fontFamily": "Pretendard",
+            "fontWeight": 500
+          },
+          "role": "heading.display.medium",
+          "rationale": "페이지 최상위 제목. Medium — 적당한 강조",
+          "constraints": {
+            "usage": "페이지당 최대 1개"
+          },
+          "typography_source": "typography-1.medium"
+        },
+        "semibold": {
+          "name": "heading.display.semibold",
+          "value": {
+            "fontSize": 30,
+            "lineHeight": 40,
+            "fontFamily": "Pretendard",
+            "fontWeight": 600
+          },
+          "role": "heading.display.semibold",
+          "rationale": "페이지 최상위 제목. SemiBold — 부제목과의 시각적 거리를 좁힐 때",
+          "constraints": {
+            "usage": "페이지당 최대 1개"
+          },
+          "typography_source": "typography-1.semibold"
+        },
+        "bold": {
+          "name": "heading.display.bold",
+          "value": {
+            "fontSize": 30,
+            "lineHeight": 40,
+            "fontFamily": "Pretendard",
+            "fontWeight": 700
+          },
+          "role": "heading.display.bold",
+          "rationale": "페이지 최상위 제목. Bold — 시각적 계층 최상단 (기본값)",
+          "constraints": {
+            "usage": "페이지당 최대 1개"
+          },
+          "typography_source": "typography-1.bold"
+        }
+      }
+    },
+    "heading.xl": {
+      "defaultWeight": "bold",
+      "tokens": {
+        "light": {
+          "name": "heading.xl.light",
+          "value": {
+            "fontSize": 26,
+            "lineHeight": 35,
+            "fontFamily": "Pretendard",
+            "fontWeight": 300
+          },
+          "role": "heading.xl.light",
+          "rationale": "큰 제목. Light",
+          "constraints": {},
+          "typography_source": "typography-2.light"
+        },
+        "regular": {
+          "name": "heading.xl.regular",
+          "value": {
+            "fontSize": 26,
+            "lineHeight": 35,
+            "fontFamily": "Pretendard",
+            "fontWeight": 400
+          },
+          "role": "heading.xl.regular",
+          "rationale": "큰 제목. Regular",
+          "constraints": {},
+          "typography_source": "typography-2.regular"
+        },
+        "medium": {
+          "name": "heading.xl.medium",
+          "value": {
+            "fontSize": 26,
+            "lineHeight": 35,
+            "fontFamily": "Pretendard",
+            "fontWeight": 500
+          },
+          "role": "heading.xl.medium",
+          "rationale": "큰 제목. Medium",
+          "constraints": {},
+          "typography_source": "typography-2.medium"
+        },
+        "semibold": {
+          "name": "heading.xl.semibold",
+          "value": {
+            "fontSize": 26,
+            "lineHeight": 35,
+            "fontFamily": "Pretendard",
+            "fontWeight": 600
+          },
+          "role": "heading.xl.semibold",
+          "rationale": "큰 제목. SemiBold",
+          "constraints": {},
+          "typography_source": "typography-2.semibold"
+        },
+        "bold": {
+          "name": "heading.xl.bold",
+          "value": {
+            "fontSize": 26,
+            "lineHeight": 35,
+            "fontFamily": "Pretendard",
+            "fontWeight": 700
+          },
+          "role": "heading.xl.bold",
+          "rationale": "큰 제목. Bold (기본값)",
+          "constraints": {},
+          "typography_source": "typography-2.bold"
+        }
+      }
+    },
+    "heading.lg": {
+      "defaultWeight": "semibold",
+      "tokens": {
+        "light": {
+          "name": "heading.lg.light",
+          "value": {
+            "fontSize": 24,
+            "lineHeight": 33,
+            "fontFamily": "Pretendard",
+            "fontWeight": 300
+          },
+          "role": "heading.lg.light",
+          "rationale": "조금 큰 제목. Light",
+          "constraints": {},
+          "typography_source": "sub-typography-5.light"
+        },
+        "regular": {
+          "name": "heading.lg.regular",
+          "value": {
+            "fontSize": 24,
+            "lineHeight": 33,
+            "fontFamily": "Pretendard",
+            "fontWeight": 400
+          },
+          "role": "heading.lg.regular",
+          "rationale": "조금 큰 제목. Regular",
+          "constraints": {},
+          "typography_source": "sub-typography-5.regular"
+        },
+        "medium": {
+          "name": "heading.lg.medium",
+          "value": {
+            "fontSize": 24,
+            "lineHeight": 33,
+            "fontFamily": "Pretendard",
+            "fontWeight": 500
+          },
+          "role": "heading.lg.medium",
+          "rationale": "조금 큰 제목. Medium",
+          "constraints": {},
+          "typography_source": "sub-typography-5.medium"
+        },
+        "semibold": {
+          "name": "heading.lg.semibold",
+          "value": {
+            "fontSize": 24,
+            "lineHeight": 33,
+            "fontFamily": "Pretendard",
+            "fontWeight": 600
+          },
+          "role": "heading.lg.semibold",
+          "rationale": "조금 큰 제목. SemiBold (기본값)",
+          "constraints": {},
+          "typography_source": "sub-typography-5.semibold"
+        },
+        "bold": {
+          "name": "heading.lg.bold",
+          "value": {
+            "fontSize": 24,
+            "lineHeight": 33,
+            "fontFamily": "Pretendard",
+            "fontWeight": 700
+          },
+          "role": "heading.lg.bold",
+          "rationale": "조금 큰 제목. Bold",
+          "constraints": {},
+          "typography_source": "sub-typography-5.bold"
+        }
+      }
+    },
+    "heading.md": {
+      "defaultWeight": "semibold",
+      "tokens": {
+        "light": {
+          "name": "heading.md.light",
+          "value": {
+            "fontSize": 22,
+            "lineHeight": 31,
+            "fontFamily": "Pretendard",
+            "fontWeight": 300
+          },
+          "role": "heading.md.light",
+          "rationale": "일반 제목. Light",
+          "constraints": {},
+          "typography_source": "typography-3.light"
+        },
+        "regular": {
+          "name": "heading.md.regular",
+          "value": {
+            "fontSize": 22,
+            "lineHeight": 31,
+            "fontFamily": "Pretendard",
+            "fontWeight": 400
+          },
+          "role": "heading.md.regular",
+          "rationale": "일반 제목. Regular",
+          "constraints": {},
+          "typography_source": "typography-3.regular"
+        },
+        "medium": {
+          "name": "heading.md.medium",
+          "value": {
+            "fontSize": 22,
+            "lineHeight": 31,
+            "fontFamily": "Pretendard",
+            "fontWeight": 500
+          },
+          "role": "heading.md.medium",
+          "rationale": "일반 제목. Medium",
+          "constraints": {},
+          "typography_source": "typography-3.medium"
+        },
+        "semibold": {
+          "name": "heading.md.semibold",
+          "value": {
+            "fontSize": 22,
+            "lineHeight": 31,
+            "fontFamily": "Pretendard",
+            "fontWeight": 600
+          },
+          "role": "heading.md.semibold",
+          "rationale": "일반 제목. SemiBold (기본값)",
+          "constraints": {},
+          "typography_source": "typography-3.semibold"
+        },
+        "bold": {
+          "name": "heading.md.bold",
+          "value": {
+            "fontSize": 22,
+            "lineHeight": 31,
+            "fontFamily": "Pretendard",
+            "fontWeight": 700
+          },
+          "role": "heading.md.bold",
+          "rationale": "일반 제목. Bold",
+          "constraints": {},
+          "typography_source": "typography-3.bold"
+        }
+      }
+    },
+    "heading.sm": {
+      "defaultWeight": "semibold",
+      "tokens": {
+        "light": {
+          "name": "heading.sm.light",
+          "value": {
+            "fontSize": 20,
+            "lineHeight": 29,
+            "fontFamily": "Pretendard",
+            "fontWeight": 300
+          },
+          "role": "heading.sm.light",
+          "rationale": "작은 제목. Light",
+          "constraints": {},
+          "typography_source": "typography-4.light"
+        },
+        "regular": {
+          "name": "heading.sm.regular",
+          "value": {
+            "fontSize": 20,
+            "lineHeight": 29,
+            "fontFamily": "Pretendard",
+            "fontWeight": 400
+          },
+          "role": "heading.sm.regular",
+          "rationale": "작은 제목. Regular",
+          "constraints": {},
+          "typography_source": "typography-4.regular"
+        },
+        "medium": {
+          "name": "heading.sm.medium",
+          "value": {
+            "fontSize": 20,
+            "lineHeight": 29,
+            "fontFamily": "Pretendard",
+            "fontWeight": 500
+          },
+          "role": "heading.sm.medium",
+          "rationale": "작은 제목. Medium",
+          "constraints": {},
+          "typography_source": "typography-4.medium"
+        },
+        "semibold": {
+          "name": "heading.sm.semibold",
+          "value": {
+            "fontSize": 20,
+            "lineHeight": 29,
+            "fontFamily": "Pretendard",
+            "fontWeight": 600
+          },
+          "role": "heading.sm.semibold",
+          "rationale": "작은 제목. SemiBold (기본값)",
+          "constraints": {},
+          "typography_source": "typography-4.semibold"
+        },
+        "bold": {
+          "name": "heading.sm.bold",
+          "value": {
+            "fontSize": 20,
+            "lineHeight": 29,
+            "fontFamily": "Pretendard",
+            "fontWeight": 700
+          },
+          "role": "heading.sm.bold",
+          "rationale": "작은 제목. Bold",
+          "constraints": {},
+          "typography_source": "typography-4.bold"
+        }
+      }
+    },
+    "body.lg": {
+      "defaultWeight": "regular",
+      "tokens": {
+        "light": {
+          "name": "body.lg.light",
+          "value": {
+            "fontSize": 19,
+            "lineHeight": 28,
+            "fontFamily": "Pretendard",
+            "fontWeight": 300
+          },
+          "role": "body.lg.light",
+          "rationale": "조금 큰 본문. Light",
+          "constraints": {},
+          "typography_source": "sub-typography-8.light"
+        },
+        "regular": {
+          "name": "body.lg.regular",
+          "value": {
+            "fontSize": 19,
+            "lineHeight": 28,
+            "fontFamily": "Pretendard",
+            "fontWeight": 400
+          },
+          "role": "body.lg.regular",
+          "rationale": "조금 큰 본문. Regular (기본값)",
+          "constraints": {},
+          "typography_source": "sub-typography-8.regular"
+        },
+        "medium": {
+          "name": "body.lg.medium",
+          "value": {
+            "fontSize": 19,
+            "lineHeight": 28,
+            "fontFamily": "Pretendard",
+            "fontWeight": 500
+          },
+          "role": "body.lg.medium",
+          "rationale": "조금 큰 본문. Medium — 본문 내 강조",
+          "constraints": {},
+          "typography_source": "sub-typography-8.medium"
+        },
+        "semibold": {
+          "name": "body.lg.semibold",
+          "value": {
+            "fontSize": 19,
+            "lineHeight": 28,
+            "fontFamily": "Pretendard",
+            "fontWeight": 600
+          },
+          "role": "body.lg.semibold",
+          "rationale": "조금 큰 본문. SemiBold",
+          "constraints": {},
+          "typography_source": "sub-typography-8.semibold"
+        },
+        "bold": {
+          "name": "body.lg.bold",
+          "value": {
+            "fontSize": 19,
+            "lineHeight": 28,
+            "fontFamily": "Pretendard",
+            "fontWeight": 700
+          },
+          "role": "body.lg.bold",
+          "rationale": "조금 큰 본문. Bold",
+          "constraints": {},
+          "typography_source": "sub-typography-8.bold"
+        }
+      }
+    },
+    "body.md": {
+      "defaultWeight": "regular",
+      "tokens": {
+        "light": {
+          "name": "body.md.light",
+          "value": {
+            "fontSize": 17,
+            "lineHeight": 25.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 300
+          },
+          "role": "body.md.light",
+          "rationale": "일반 본문. Light",
+          "constraints": {
+            "usage": "기본 본문 텍스트 — 최소 가독성 권장 사이즈"
+          },
+          "typography_source": "typography-5.light"
+        },
+        "regular": {
+          "name": "body.md.regular",
+          "value": {
+            "fontSize": 17,
+            "lineHeight": 25.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 400
+          },
+          "role": "body.md.regular",
+          "rationale": "일반 본문. Regular (기본값) — 가장 많이 사용되는 텍스트 스타일",
+          "constraints": {
+            "usage": "기본 본문 텍스트"
+          },
+          "typography_source": "typography-5.regular"
+        },
+        "medium": {
+          "name": "body.md.medium",
+          "value": {
+            "fontSize": 17,
+            "lineHeight": 25.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 500
+          },
+          "role": "body.md.medium",
+          "rationale": "일반 본문. Medium — 본문 내 강조",
+          "constraints": {},
+          "typography_source": "typography-5.medium"
+        },
+        "semibold": {
+          "name": "body.md.semibold",
+          "value": {
+            "fontSize": 17,
+            "lineHeight": 25.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 600
+          },
+          "role": "body.md.semibold",
+          "rationale": "일반 본문. SemiBold",
+          "constraints": {},
+          "typography_source": "typography-5.semibold"
+        },
+        "bold": {
+          "name": "body.md.bold",
+          "value": {
+            "fontSize": 17,
+            "lineHeight": 25.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 700
+          },
+          "role": "body.md.bold",
+          "rationale": "일반 본문. Bold",
+          "constraints": {},
+          "typography_source": "typography-5.bold"
+        }
+      }
+    },
+    "body.sm": {
+      "defaultWeight": "regular",
+      "tokens": {
+        "light": {
+          "name": "body.sm.light",
+          "value": {
+            "fontSize": 15,
+            "lineHeight": 22.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 300
+          },
+          "role": "body.sm.light",
+          "rationale": "작은 본문. Light",
+          "constraints": {},
+          "typography_source": "typography-6.light"
+        },
+        "regular": {
+          "name": "body.sm.regular",
+          "value": {
+            "fontSize": 15,
+            "lineHeight": 22.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 400
+          },
+          "role": "body.sm.regular",
+          "rationale": "작은 본문. Regular (기본값)",
+          "constraints": {},
+          "typography_source": "typography-6.regular"
+        },
+        "medium": {
+          "name": "body.sm.medium",
+          "value": {
+            "fontSize": 15,
+            "lineHeight": 22.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 500
+          },
+          "role": "body.sm.medium",
+          "rationale": "작은 본문. Medium",
+          "constraints": {},
+          "typography_source": "typography-6.medium"
+        },
+        "semibold": {
+          "name": "body.sm.semibold",
+          "value": {
+            "fontSize": 15,
+            "lineHeight": 22.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 600
+          },
+          "role": "body.sm.semibold",
+          "rationale": "작은 본문. SemiBold",
+          "constraints": {},
+          "typography_source": "typography-6.semibold"
+        },
+        "bold": {
+          "name": "body.sm.bold",
+          "value": {
+            "fontSize": 15,
+            "lineHeight": 22.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 700
+          },
+          "role": "body.sm.bold",
+          "rationale": "작은 본문. Bold",
+          "constraints": {},
+          "typography_source": "typography-6.bold"
+        }
+      }
+    },
+    "caption.md": {
+      "defaultWeight": "regular",
+      "tokens": {
+        "light": {
+          "name": "caption.md.light",
+          "value": {
+            "fontSize": 13,
+            "lineHeight": 19.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 300
+          },
+          "role": "caption.md.light",
+          "rationale": "캡션. Light",
+          "constraints": {},
+          "typography_source": "typography-7.light"
+        },
+        "regular": {
+          "name": "caption.md.regular",
+          "value": {
+            "fontSize": 13,
+            "lineHeight": 19.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 400
+          },
+          "role": "caption.md.regular",
+          "rationale": "캡션. Regular (기본값) — 보조 정보, 각주",
+          "constraints": {},
+          "typography_source": "typography-7.regular"
+        },
+        "medium": {
+          "name": "caption.md.medium",
+          "value": {
+            "fontSize": 13,
+            "lineHeight": 19.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 500
+          },
+          "role": "caption.md.medium",
+          "rationale": "캡션. Medium",
+          "constraints": {},
+          "typography_source": "typography-7.medium"
+        },
+        "semibold": {
+          "name": "caption.md.semibold",
+          "value": {
+            "fontSize": 13,
+            "lineHeight": 19.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 600
+          },
+          "role": "caption.md.semibold",
+          "rationale": "캡션. SemiBold",
+          "constraints": {},
+          "typography_source": "typography-7.semibold"
+        },
+        "bold": {
+          "name": "caption.md.bold",
+          "value": {
+            "fontSize": 13,
+            "lineHeight": 19.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 700
+          },
+          "role": "caption.md.bold",
+          "rationale": "캡션. Bold",
+          "constraints": {},
+          "typography_source": "typography-7.bold"
+        }
+      }
+    },
+    "caption.sm": {
+      "defaultWeight": "regular",
+      "tokens": {
+        "light": {
+          "name": "caption.sm.light",
+          "value": {
+            "fontSize": 11,
+            "lineHeight": 16.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 300
+          },
+          "role": "caption.sm.light",
+          "rationale": "초소형 텍스트. Light",
+          "constraints": {
+            "forbidden_when": [
+              "필수 정보 표시"
+            ]
+          },
+          "typography_source": "sub-typography-13.light"
+        },
+        "regular": {
+          "name": "caption.sm.regular",
+          "value": {
+            "fontSize": 11,
+            "lineHeight": 16.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 400
+          },
+          "role": "caption.sm.regular",
+          "rationale": "초소형 텍스트. Regular (기본값) — 법적 고지, 미세 정보",
+          "constraints": {
+            "forbidden_when": [
+              "필수 정보 표시"
+            ]
+          },
+          "typography_source": "sub-typography-13.regular"
+        },
+        "medium": {
+          "name": "caption.sm.medium",
+          "value": {
+            "fontSize": 11,
+            "lineHeight": 16.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 500
+          },
+          "role": "caption.sm.medium",
+          "rationale": "초소형 텍스트. Medium",
+          "constraints": {
+            "forbidden_when": [
+              "필수 정보 표시"
+            ]
+          },
+          "typography_source": "sub-typography-13.medium"
+        },
+        "semibold": {
+          "name": "caption.sm.semibold",
+          "value": {
+            "fontSize": 11,
+            "lineHeight": 16.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 600
+          },
+          "role": "caption.sm.semibold",
+          "rationale": "초소형 텍스트. SemiBold",
+          "constraints": {
+            "forbidden_when": [
+              "필수 정보 표시"
+            ]
+          },
+          "typography_source": "sub-typography-13.semibold"
+        },
+        "bold": {
+          "name": "caption.sm.bold",
+          "value": {
+            "fontSize": 11,
+            "lineHeight": 16.5,
+            "fontFamily": "Pretendard",
+            "fontWeight": 700
+          },
+          "role": "caption.sm.bold",
+          "rationale": "초소형 텍스트. Bold",
+          "constraints": {
+            "forbidden_when": [
+              "필수 정보 표시"
+            ]
+          },
+          "typography_source": "sub-typography-13.bold"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "DetailPanel",
+  "description": "항목의 상세 정보를 표시하는 패널 (의뢰서 상세 등)",
+  "intent": "선택된 항목의 전체 정보를 구조적으로 제공한다",
+  "tokens": {
+    "container": {
+      "background": "background.elevated",
+      "maxWidth": 800,
+      "margin": "auto"
+    },
+    "header": {
+      "title": { "text": "label.normal", "typography": "heading.md.bold" },
+      "subtitle": { "text": "label.neutral", "typography": "body.sm.regular" },
+      "back-button": { "icon": "label.normal", "size": 24 },
+      "delete-button": { "icon": "label.alternative", "size": 20 }
+    },
+    "section-title": {
+      "text": "label.normal",
+      "typography": "body.md.bold",
+      "marginTop": "spacing.xl",
+      "marginBottom": "spacing.md"
+    }
+  },
+  "sub-components": {
+    "description-list": {
+      "description": "라벨-값 쌍 목록 (담당의사, 작성일 등)",
+      "tokens": {
+        "label": { "text": "label.neutral", "typography": "body.sm.regular" },
+        "value": { "text": "label.normal", "typography": "body.sm.regular" }
+      },
+      "anatomy": {
+        "row": {
+          "layout": "horizontal",
+          "justifyContent": "space-between",
+          "padding": { "vertical": "spacing.sm" },
+          "borderBottom": { "width": "border.thin", "color": "line.normal" }
+        }
+      }
+    },
+    "version-link": {
+      "description": "변경이력 링크 (v2 14시간 전 확정됨)",
+      "tokens": {
+        "text": "label.neutral",
+        "typography": "body.sm.regular",
+        "background": "fill.normal",
+        "radius": "radius.full",
+        "arrow": "label.alternative"
+      }
+    }
+  },
+  "constraints": [
+    {
+      "rule": "상세 패널 최대 너비 800px — 가독성 최적 라인 길이",
+      "rationale": "텍스트 라인이 너무 길면 읽기 어렵다"
+    },
+    {
+      "rule": "description-list의 값은 우측 정렬",
+      "rationale": "라벨-값 스캔 패턴 (Z-pattern) 최적화"
+    }
+  ]
+}

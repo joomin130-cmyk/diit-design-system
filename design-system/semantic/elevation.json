@@ -1,0 +1,83 @@
+{
+  "reference": "Apple HIG 기반. 다중 레이어 그림자로 자연스러운 깊이 표현. 레벨이 높을수록 표면이 사용자에게 가까움",
+  "tokens": [
+    {
+      "name": "elevation.none",
+      "value": { "level": 0, "shadows": [] },
+      "role": "elevation.none",
+      "rationale": "그림자 없음. 배경과 동일 평면에 있는 요소",
+      "constraints": { "usage": "인라인 콘텐츠, 구분선으로만 분리되는 영역" },
+      "elevation_source": "0"
+    },
+    {
+      "name": "elevation.low",
+      "value": {
+        "level": 1,
+        "shadows": [
+          { "offsetX": 0, "offsetY": 1, "blur": 3, "spread": 0, "color": "#191F28", "opacity": 0.08 },
+          { "offsetX": 0, "offsetY": 1, "blur": 2, "spread": 0, "color": "#191F28", "opacity": 0.04 }
+        ]
+      },
+      "role": "elevation.low",
+      "rationale": "미세한 떠오름. 카드, 리스트 아이템 등 표면이 배경보다 약간 위에 있음을 암시",
+      "constraints": { "usage": "카드, 타일, 리스트 아이템" },
+      "elevation_source": "1"
+    },
+    {
+      "name": "elevation.mid",
+      "value": {
+        "level": 2,
+        "shadows": [
+          { "offsetX": 0, "offsetY": 2, "blur": 8, "spread": 0, "color": "#191F28", "opacity": 0.08 },
+          { "offsetX": 0, "offsetY": 1, "blur": 4, "spread": 0, "color": "#191F28", "opacity": 0.04 }
+        ]
+      },
+      "role": "elevation.mid",
+      "rationale": "중간 떠오름. 드롭다운, 팝오버 등 콘텐츠 위에 일시적으로 나타나는 표면",
+      "constraints": { "usage": "드롭다운 메뉴, 팝오버, FAB" },
+      "elevation_source": "2"
+    },
+    {
+      "name": "elevation.high",
+      "value": {
+        "level": 3,
+        "shadows": [
+          { "offsetX": 0, "offsetY": 8, "blur": 24, "spread": 0, "color": "#191F28", "opacity": 0.12 },
+          { "offsetX": 0, "offsetY": 2, "blur": 8, "spread": 0, "color": "#191F28", "opacity": 0.04 }
+        ]
+      },
+      "role": "elevation.high",
+      "rationale": "높은 떠오름. 모달, 바텀시트 등 전체 콘텐츠 위에 오버레이되는 표면",
+      "constraints": { "usage": "모달, 바텀시트, 다이얼로그" },
+      "elevation_source": "3"
+    },
+    {
+      "name": "elevation.highest",
+      "value": {
+        "level": 4,
+        "shadows": [
+          { "offsetX": 0, "offsetY": 16, "blur": 48, "spread": 0, "color": "#191F28", "opacity": 0.16 },
+          { "offsetX": 0, "offsetY": 4, "blur": 16, "spread": 0, "color": "#191F28", "opacity": 0.04 }
+        ]
+      },
+      "role": "elevation.highest",
+      "rationale": "최고 떠오름. 토스트, 알림 등 모든 콘텐츠 최상위에 표시되는 요소",
+      "constraints": { "usage": "토스트, 시스템 알림, 긴급 오버레이" },
+      "elevation_source": "4"
+    },
+    {
+      "name": "elevation.sticky",
+      "value": {
+        "level": 5,
+        "shadows": [
+          { "offsetX": 0, "offsetY": 24, "blur": 64, "spread": 0, "color": "#191F28", "opacity": 0.2 },
+          { "offsetX": 0, "offsetY": 8, "blur": 24, "spread": 0, "color": "#191F28", "opacity": 0.06 }
+        ]
+      },
+      "role": "elevation.sticky",
+      "rationale": "고정 요소. 네비게이션 바, 스티키 헤더 등 스크롤 시 고정되는 표면에 드라마틱한 그림자",
+      "constraints": { "usage": "스티키 헤더, 고정 네비게이션. 일반 콘텐츠에 사용 금지" },
+      "elevation_source": "5"
+    }
+  ]
+}

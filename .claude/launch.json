@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "docs",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-c", "import http.server, socketserver, os; os.chdir('docs'); handler = http.server.SimpleHTTPRequestHandler; httpd = socketserver.TCPServer(('', int(os.environ.get('PORT', 3456))), handler); print(f'Serving on port {httpd.server_address[1]}'); httpd.serve_forever()"],
+      "port": 3456,
+      "autoPort": true
+    }
+  ]
+}

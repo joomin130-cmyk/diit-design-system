@@ -1,0 +1,61 @@
+{
+  "unit": "px",
+  "tokens": [
+    {
+      "name": "radius.none",
+      "value": 0,
+      "role": "radius.none",
+      "rationale": "직각. 테이블, 전체 너비 배너 등 경계가 명확해야 하는 요소",
+      "constraints": { "usage": "테이블, 구분선, 전체 너비 요소" },
+      "radius_source": "0"
+    },
+    {
+      "name": "radius.xs",
+      "value": 4,
+      "role": "radius.xs",
+      "rationale": "미세한 라운드. 작은 인라인 요소에 부드러움 추가",
+      "constraints": { "usage": "뱃지, 태그, 툴팁" },
+      "radius_source": "4"
+    },
+    {
+      "name": "radius.sm",
+      "value": 8,
+      "role": "radius.sm",
+      "rationale": "작은 라운드. 입력 필드, 버튼 등 기본 인터랙티브 요소",
+      "constraints": { "usage": "버튼, 인풋, 칩" },
+      "radius_source": "8"
+    },
+    {
+      "name": "radius.md",
+      "value": 12,
+      "role": "radius.md",
+      "rationale": "중간 라운드. 카드, 모달 등 컨테이너 요소",
+      "constraints": { "usage": "카드, 드롭다운, 팝오버" },
+      "radius_source": "12"
+    },
+    {
+      "name": "radius.lg",
+      "value": 16,
+      "role": "radius.lg",
+      "rationale": "큰 라운드. 모달, 바텀시트 등 큰 표면",
+      "constraints": { "usage": "모달, 바텀시트, 다이얼로그" },
+      "radius_source": "16"
+    },
+    {
+      "name": "radius.xl",
+      "value": 24,
+      "role": "radius.xl",
+      "rationale": "매우 큰 라운드. 장식적 요소, 이미지 컨테이너",
+      "constraints": { "usage": "히어로 카드, 프로모션 배너" },
+      "radius_source": "24"
+    },
+    {
+      "name": "radius.full",
+      "value": 9999,
+      "role": "radius.full",
+      "rationale": "완전한 원형. 아바타, 토글, 필 버튼",
+      "constraints": { "usage": "아바타, 원형 버튼, 토글, 필(pill) 형태" },
+      "radius_source": "full"
+    }
+  ]
+}

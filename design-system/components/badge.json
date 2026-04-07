@@ -1,0 +1,93 @@
+{
+  "name": "Badge",
+  "description": "상태, 카테고리, 수량 등을 시각적으로 전달하는 레이블 컴포넌트",
+  "intent": "정보의 상태나 분류를 한눈에 파악할 수 있게 한다",
+  "variants": {
+    "status": {
+      "description": "작업 흐름 상태 표시 (요청됨, 작업중, 발송됨, 수거완료 등)",
+      "tokens": {
+        "requested": {
+          "background": "status.info.bg",
+          "text": "status.info",
+          "rationale": "새로운 요청 — 파란색으로 주목"
+        },
+        "in-progress": {
+          "background": "status.success.bg",
+          "text": "status.success",
+          "rationale": "진행 중 — 초록색으로 활성 상태"
+        },
+        "shipped": {
+          "background": "accent.purple.bg",
+          "text": "accent.purple.text",
+          "rationale": "발송됨 — 보라색으로 이동/전환 상태. accent.purple 계열"
+        },
+        "completed": {
+          "background": "fill.normal",
+          "text": "label.neutral",
+          "rationale": "완료 — 시각적 무게를 낮춰 비활성화된 인상"
+        }
+      }
+    },
+    "alert": {
+      "description": "긴급/마감 알림 (오늘, D-1 등)",
+      "tokens": {
+        "urgent": {
+          "background": "transparent",
+          "text": "status.error",
+          "rationale": "긴급 — 빨간 텍스트로 즉각적인 주의 환기. 배경 없이 텍스트만으로 경고"
+        },
+        "approaching": {
+          "background": "transparent",
+          "text": "label.neutral",
+          "rationale": "임박 — 회색으로 정보 전달. 긴급보다 낮은 강도"
+        }
+      }
+    },
+    "label": {
+      "description": "일반 라벨/태그 (복합, 카테고리 등)",
+      "tokens": {
+        "default": {
+          "background": "fill.normal",
+          "text": "label.normal",
+          "rationale": "기본 라벨 — 최소한의 시각적 강조"
+        },
+        "highlight": {
+          "background": "status.error",
+          "text": "static.white",
+          "rationale": "강조 라벨 — 빨간 배경으로 특별 표시 (예: 복합)"
+        }
+      }
+    }
+  },
+  "anatomy": {
+    "container": {
+      "padding": { "horizontal": "spacing.xs", "vertical": "spacing.xxs" },
+      "radius": "radius.xs",
+      "border": "border.none"
+    },
+    "text": {
+      "typography": "caption.md.medium",
+      "alignment": "center"
+    }
+  },
+  "sizes": {
+    "small": {
+      "typography": "caption.sm.medium",
+      "padding": { "horizontal": "spacing.xxs", "vertical": "spacing.micro" }
+    },
+    "medium": {
+      "typography": "caption.md.medium",
+      "padding": { "horizontal": "spacing.xs", "vertical": "spacing.xxs" }
+    }
+  },
+  "constraints": [
+    {
+      "rule": "한 행/컨텍스트에 status badge는 최대 1개",
+      "rationale": "복수의 상태 배지는 현재 상태를 혼란스럽게 한다"
+    },
+    {
+      "rule": "alert.urgent는 마감일이 오늘이거나 지난 경우에만 사용",
+      "rationale": "빨간색 남용은 경고 피로를 유발한다"
+    }
+  ]
+}

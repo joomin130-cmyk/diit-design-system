@@ -1,0 +1,78 @@
+{
+  "name": "AlertCard",
+  "description": "경고, 안내 등 컨텍스트 메시지를 표시하는 카드/배너",
+  "intent": "사용자에게 중요한 상태 변화나 필요한 조치를 알린다",
+  "variants": {
+    "inline": {
+      "description": "콘텐츠 내 인라인 알림 (연결된 치식이 있어요)",
+      "tokens": {
+        "warning": {
+          "background": "status.warning.bg",
+          "text": "label.normal",
+          "icon": "status.warning",
+          "typography": "body.sm.regular"
+        },
+        "error": {
+          "background": "status.error.bg",
+          "text": "label.normal",
+          "icon": "status.error",
+          "typography": "body.sm.regular"
+        },
+        "info": {
+          "background": "status.info.bg",
+          "text": "label.normal",
+          "icon": "status.info",
+          "typography": "body.sm.regular"
+        },
+        "success": {
+          "background": "status.success.bg",
+          "text": "label.normal",
+          "icon": "status.success",
+          "typography": "body.sm.regular"
+        }
+      }
+    },
+    "top-banner": {
+      "description": "페이지 상단 전체 너비 배너 (베타 안내 등)",
+      "tokens": {
+        "info": {
+          "background": "primary.normal",
+          "text": "static.white",
+          "link": "static.white",
+          "close-icon": "static.white",
+          "typography": "body.sm.medium"
+        }
+      }
+    }
+  },
+  "anatomy": {
+    "inline": {
+      "padding": "spacing.md",
+      "radius": "radius.sm",
+      "gap": "spacing.xs",
+      "layout": "horizontal",
+      "icon-size": 20,
+      "alignment": "flex-start"
+    },
+    "top-banner": {
+      "padding": { "horizontal": "spacing.lg", "vertical": "spacing.sm" },
+      "layout": "horizontal",
+      "justifyContent": "center",
+      "close-button": { "position": "right", "size": 20 }
+    }
+  },
+  "constraints": [
+    {
+      "rule": "top-banner는 페이지당 최대 1개",
+      "rationale": "다중 배너는 콘텐츠 영역을 과도하게 차지한다"
+    },
+    {
+      "rule": "inline alert는 관련 콘텐츠 바로 아래에 배치",
+      "rationale": "맥락과 가까워야 메시지가 효과적이다"
+    },
+    {
+      "rule": "dismissible인 경우 닫기 버튼 필수",
+      "rationale": "사용자가 인지한 후 화면 공간을 회복할 수 있어야 한다"
+    }
+  ]
+}

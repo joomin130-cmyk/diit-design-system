@@ -1,0 +1,45 @@
+{
+  "unit": "px",
+  "tokens": [
+    {
+      "name": "border.none",
+      "value": { "width": 0, "style": "none" },
+      "role": "border.none",
+      "rationale": "보더 없음",
+      "constraints": {},
+      "border_source": "0"
+    },
+    {
+      "name": "border.thin",
+      "value": { "width": 1, "style": "solid" },
+      "role": "border.thin",
+      "rationale": "기본 보더. 카드 외곽선, 입력 필드, 구분선에 가장 범용적으로 사용",
+      "constraints": { "usage": "인풋 보더, 카드 외곽선, 리스트 구분선", "color": "line.normal 또는 line.solid와 함께" },
+      "border_source": "1"
+    },
+    {
+      "name": "border.medium",
+      "value": { "width": 1.5, "style": "solid" },
+      "role": "border.medium",
+      "rationale": "중간 보더. 포커스 링, 선택된 상태 표시에 사용. 1px보다 명확한 시각적 피드백",
+      "constraints": { "usage": "포커스 링, 선택 상태 보더", "color": "primary.normal 또는 line.solid와 함께" },
+      "border_source": "1.5"
+    },
+    {
+      "name": "border.thick",
+      "value": { "width": 2, "style": "solid" },
+      "role": "border.thick",
+      "rationale": "두꺼운 보더. 강조된 선택 상태, 액티브 탭 인디케이터",
+      "constraints": { "usage": "활성 탭, 강조 선택 상태, 프로그레스 바" },
+      "border_source": "2"
+    },
+    {
+      "name": "border.heavy",
+      "value": { "width": 4, "style": "solid" },
+      "role": "border.heavy",
+      "rationale": "가장 두꺼운 보더. 장식적 구분, 액센트 라인",
+      "constraints": { "usage": "인용 블록 좌측 라인, 섹션 액센트 보더. 일반 UI에 남용 금지" },
+      "border_source": "4"
+    }
+  ]
+}
