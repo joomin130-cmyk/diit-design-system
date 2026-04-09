@@ -1,0 +1,301 @@
+/* ── Menu Content ── */
+.dds-menu__content {
+  z-index: 1000;
+  min-width: 180px;
+  max-width: 66vw;
+  max-height: 60vh;
+  overflow: auto;
+  padding: var(--spacing-8) 0;
+  border-radius: var(--radius-20);
+  outline: none;
+
+  /* blur background */
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(253, 253, 255, 0.75);
+  box-shadow: 0px 16px 60px rgba(0, 27, 55, 0.1);
+
+  /* closed state — transform-origin은 JS에서 placement 기반으로 설정 */
+  opacity: 0;
+  pointer-events: none;
+
+  /* close transition: fast + accelerate */
+  transition:
+    opacity var(--motion-duration-fast) var(--motion-easing-accelerate),
+    transform var(--motion-duration-fast) var(--motion-easing-accelerate);
+}
+
+/* ── Open state ── */
+.dds-menu__content--open {
+  opacity: 1;
+  pointer-events: auto;
+
+  /* open transition: slow + decelerate — 모서리에서 부드럽게 펼쳐짐 */
+  transition:
+    opacity var(--motion-duration-slow) var(--motion-easing-decelerate),
+    transform var(--motion-duration-slow) var(--motion-easing-decelerate);
+}
+
+/* ── Closing state ── */
+.dds-menu__content--closing {
+  opacity: 0;
+  pointer-events: none;
+
+  /* 닫힘은 빠르게 */
+  transition:
+    opacity var(--motion-duration-fast) var(--motion-easing-accelerate),
+    transform var(--motion-duration-fast) var(--motion-easing-accelerate);
+}
+
+/* ================================================================
+ *  Menu.Item
+ * ================================================================ */
+.dds-menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  min-height: 44px;
+  padding: var(--spacing-8) var(--spacing-16);
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  transform: translateZ(0);
+
+  /* body.md.regular */
+  font-family: var(--font-family);
+  font-size: var(--font-body-md-size);
+  line-height: var(--font-body-md-height);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-label-normal);
+
+  /* release: spring back */
+  transition:
+    transform var(--motion-duration-expressive) var(--motion-easing-spring);
+}
+
+/* ── Press scale feedback ── */
+.dds-menu__item:active:not(.dds-menu__item--disabled) {
+  transform: scale(var(--motion-scale-press));
+  /* press-down: fast + default */
+  transition:
+    transform var(--motion-duration-fast) var(--motion-easing-default);
+}
+
+/* ── ::after overlay (non-palette hover/pressed/disabled) ── */
+.dds-menu__item::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  background-color: transparent;
+  border-radius: var(--radius-8);
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-default);
+}
+
+.dds-menu__item:hover::after {
+  background-color: var(--color-interaction-hover);
+}
+
+.dds-menu__item:active:not(.dds-menu__item--disabled)::after {
+  background-color: var(--color-interaction-pressed);
+}
+
+/* ── Item danger color ── */
+.dds-menu__item--danger {
+  color: var(--color-error-normal);
+}
+
+.dds-menu__item--danger .dds-menu__item-icon {
+  color: var(--color-error-normal);
+}
+
+/* ── Item danger hover/pressed (error palette overlay) ── */
+.dds-menu__item--danger:hover::after {
+  background-color: var(--color-error-weak-bg);
+}
+
+.dds-menu__item--danger:active:not(.dds-menu__item--disabled)::after {
+  background-color: var(--color-error-weak-bg-pressed);
+}
+
+/* ── Item disabled ── */
+.dds-menu__item--disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.dds-menu__item--disabled::after {
+  background-color: var(--color-interaction-disabled);
+}
+
+/* ── Item focus-visible ── */
+.dds-menu__item:focus-visible {
+  outline: var(--border-medium) solid var(--color-primary-normal);
+  outline-offset: calc(-1 * var(--spacing-2));
+}
+
+/* ── Item icon ── */
+.dds-menu__item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--color-label-alternative);
+}
+
+.dds-menu__item-icon svg,
+.dds-menu__item-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Item label ── */
+.dds-menu__item-label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Item right slot ── */
+.dds-menu__item-right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-label-alternative);
+}
+
+.dds-menu__item-right svg,
+.dds-menu__item-right img {
+  display: block;
+}
+
+/* ── Item danger right color inherit ── */
+.dds-menu__item--danger .dds-menu__item-right {
+  color: var(--color-error-normal);
+}
+
+/* ================================================================
+ *  Menu.CheckItem
+ * ================================================================ */
+.dds-menu__check-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  min-height: 44px;
+  padding: var(--spacing-8) var(--spacing-16);
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  transform: translateZ(0);
+
+  /* body.md.regular */
+  font-family: var(--font-family);
+  font-size: var(--font-body-md-size);
+  line-height: var(--font-body-md-height);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-label-normal);
+
+  /* release: spring back */
+  transition:
+    transform var(--motion-duration-expressive) var(--motion-easing-spring);
+}
+
+/* ── Press scale feedback ── */
+.dds-menu__check-item:active:not(.dds-menu__check-item--disabled) {
+  transform: scale(var(--motion-scale-press));
+  transition:
+    transform var(--motion-duration-fast) var(--motion-easing-default);
+}
+
+/* ── ::after overlay ── */
+.dds-menu__check-item::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  background-color: transparent;
+  border-radius: var(--radius-8);
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-default);
+}
+
+.dds-menu__check-item:hover::after {
+  background-color: var(--color-interaction-hover);
+}
+
+.dds-menu__check-item:active:not(.dds-menu__check-item--disabled)::after {
+  background-color: var(--color-interaction-pressed);
+}
+
+/* ── CheckItem disabled ── */
+.dds-menu__check-item--disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.dds-menu__check-item--disabled::after {
+  background-color: var(--color-interaction-disabled);
+}
+
+/* ── CheckItem focus-visible ── */
+.dds-menu__check-item:focus-visible {
+  outline: var(--border-medium) solid var(--color-primary-normal);
+  outline-offset: calc(-1 * var(--spacing-2));
+}
+
+/* ── CheckItem checked ── */
+.dds-menu__check-item--checked {
+  color: var(--color-primary-normal);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ── Check icon ── */
+.dds-menu__check-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--color-primary-normal);
+}
+
+.dds-menu__check-svg {
+  display: block;
+}
+
+/* ── Check label ── */
+.dds-menu__check-label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ================================================================
+ *  Menu.Header
+ * ================================================================ */
+.dds-menu__header {
+  padding: var(--spacing-8) var(--spacing-16);
+
+  /* caption.md.medium */
+  font-family: var(--font-family);
+  font-size: var(--font-caption-md-size);
+  line-height: var(--font-caption-md-height);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-label-assistive);
+}
+
+/* ================================================================
+ *  Menu.Separator
+ * ================================================================ */
+.dds-menu__separator {
+  height: 1px;
+  margin: var(--spacing-4) 0;
+  background-color: var(--color-line-normal);
+}

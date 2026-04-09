@@ -1,0 +1,30 @@
+{
+  "description": "모션 토큰. duration × easing 조합으로 역할별 트랜지션을 정의한다",
+  "duration": {
+    "description": "지속 시간. 짧을수록 즉각적, 길수록 부드러운 느낌",
+    "tokens": [
+      { "name": "instant", "value": 0, "rationale": "상태 변경만, 애니메이션 없음" },
+      { "name": "fast", "value": 80, "rationale": "hover, press-down 등 즉각 반응" },
+      { "name": "normal", "value": 200, "rationale": "일반 트랜지션, 팝오버 등" },
+      { "name": "expressive", "value": 240, "rationale": "press 복귀 등 쫀득한 반응. spring easing과 조합" },
+      { "name": "slow", "value": 300, "rationale": "모달, 페이지 전환 등 큰 변화" },
+      { "name": "slower", "value": 400, "rationale": "복잡한 시퀀스 애니메이션" }
+    ]
+  },
+  "easing": {
+    "description": "가속 곡선. 의도에 따라 선택한다",
+    "tokens": [
+      { "name": "default", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "rationale": "범용. Material 표준과 동일" },
+      { "name": "decelerate", "value": "cubic-bezier(0, 0, 0.2, 1)", "rationale": "진입 애니메이션. 빠르게 시작 → 부드럽게 정지" },
+      { "name": "accelerate", "value": "cubic-bezier(0.4, 0, 1, 1)", "rationale": "퇴장 애니메이션. 서서히 시작 → 빠르게 사라짐" },
+      { "name": "spring", "value": "cubic-bezier(0.2, 0, 0, 1.8)", "rationale": "탄성 반응. press 복귀 시 오버슈트로 쫀득한 느낌" }
+    ]
+  },
+  "scale": {
+    "description": "press 피드백용 축소 비율",
+    "tokens": [
+      { "name": "press", "value": 0.96, "rationale": "버튼/카드 press. 눌림 피드백" },
+      { "name": "press-sm", "value": 0.95, "rationale": "작은 요소(칩, 아이콘버튼)의 강한 피드백" }
+    ]
+  }
+}

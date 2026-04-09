@@ -1,0 +1,176 @@
+/* ── IconButton ── */
+.dds-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--font-family);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  /* release: 느리게 + spring overshoot → 쫀득한 복귀 */
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-default),
+    transform var(--motion-duration-expressive) var(--motion-easing-spring);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* ── Press feedback ── */
+.dds-icon-btn:active:not(:disabled) {
+  transform: scale(var(--motion-scale-press-sm));
+  /* press-down: 빠르게 + 직선적 */
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-default),
+    transform var(--motion-duration-fast) var(--motion-easing-default);
+}
+
+/* ── ::after overlay (disabled 공통 + ghost/outline hover/pressed) ── */
+.dds-icon-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: transparent;
+  border-radius: inherit;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-default);
+}
+
+/* ── Variant: solid (palette → 직접 background 변경) ── */
+.dds-icon-btn--solid {
+  background: var(--color-primary-normal);
+  color: var(--color-static-white);
+}
+
+.dds-icon-btn--solid:hover {
+  background: var(--color-primary-hover);
+}
+
+.dds-icon-btn--solid:active {
+  background: var(--color-primary-pressed);
+}
+
+/* ── Variant: weak (palette → 직접 background 변경) ── */
+.dds-icon-btn--weak {
+  background: var(--color-primary-weak-bg);
+  color: var(--color-primary-weak-text);
+}
+
+.dds-icon-btn--weak:hover {
+  background: var(--color-primary-weak-bg-hover);
+}
+
+.dds-icon-btn--weak:active {
+  background: var(--color-primary-weak-bg-pressed);
+}
+
+/* ── Variant: weak-neutral (비-palette → ::after 오버레이) ── */
+.dds-icon-btn--weak-neutral {
+  background: var(--color-fill-normal);
+  color: var(--color-label-neutral);
+}
+
+.dds-icon-btn--weak-neutral:hover::after {
+  background-color: var(--color-interaction-hover);
+}
+
+.dds-icon-btn--weak-neutral:active::after {
+  background-color: var(--color-interaction-pressed);
+}
+
+/* ── Variant: outline (비-palette → ::after 오버레이) ── */
+.dds-icon-btn--outline {
+  background: transparent;
+  color: var(--color-label-normal);
+  border: var(--border-thin) solid var(--color-line-solid);
+}
+
+.dds-icon-btn--outline:hover::after {
+  background-color: var(--color-interaction-hover);
+}
+
+.dds-icon-btn--outline:active::after {
+  background-color: var(--color-interaction-pressed);
+}
+
+/* ── Variant: ghost (비-palette → ::after 오버레이) ── */
+.dds-icon-btn--ghost {
+  background: transparent;
+  color: var(--color-label-normal);
+}
+
+.dds-icon-btn--ghost:hover::after {
+  background-color: var(--color-interaction-hover);
+}
+
+.dds-icon-btn--ghost:active::after {
+  background-color: var(--color-interaction-pressed);
+}
+
+/* ── Sizes ── */
+.dds-icon-btn--large {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-12);
+}
+
+.dds-icon-btn--medium {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-10);
+}
+
+.dds-icon-btn--small {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-8);
+}
+
+/* ── Disabled ── */
+.dds-icon-btn:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.dds-icon-btn:disabled::after {
+  background-color: var(--color-interaction-disabled);
+}
+
+/* ── Focus ── */
+.dds-icon-btn:focus-visible {
+  outline: var(--border-medium) solid var(--color-primary-normal);
+  outline-offset: var(--spacing-2);
+}
+
+/* ── Icon ── */
+.dds-icon-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dds-icon-btn--large .dds-icon-btn__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.dds-icon-btn--medium .dds-icon-btn__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.dds-icon-btn--small .dds-icon-btn__icon {
+  width: 16px;
+  height: 16px;
+}
+
+.dds-icon-btn__icon svg,
+.dds-icon-btn__icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

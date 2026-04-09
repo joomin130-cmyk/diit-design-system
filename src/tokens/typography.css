@@ -1,0 +1,72 @@
+/* Auto-generated. Do not edit. */
+:root {
+  --font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* heading.display (30px / 40px) */
+  --font-heading-display-size: 1.875rem;
+  --font-heading-display-height: 2.5rem;
+  /* sub-heading.display (29px / 38px) */
+  --font-sub-heading-display-size: 1.8125rem;
+  --font-sub-heading-display-height: 2.375rem;
+  /* sub-heading.display.2 (28px / 37px) */
+  --font-sub-heading-display-2-size: 1.75rem;
+  --font-sub-heading-display-2-height: 2.3125rem;
+  /* sub-heading.display.3 (27px / 36px) */
+  --font-sub-heading-display-3-size: 1.6875rem;
+  --font-sub-heading-display-3-height: 2.25rem;
+  /* heading.xl (26px / 35px) */
+  --font-heading-xl-size: 1.625rem;
+  --font-heading-xl-height: 2.1875rem;
+  /* sub-heading.xl (25px / 34px) */
+  --font-sub-heading-xl-size: 1.5625rem;
+  --font-sub-heading-xl-height: 2.125rem;
+  /* heading.lg (24px / 33px) */
+  --font-heading-lg-size: 1.5rem;
+  --font-heading-lg-height: 2.0625rem;
+  /* sub-heading.lg (23px / 32px) */
+  --font-sub-heading-lg-size: 1.4375rem;
+  --font-sub-heading-lg-height: 2rem;
+  /* heading.md (22px / 31px) */
+  --font-heading-md-size: 1.375rem;
+  --font-heading-md-height: 1.9375rem;
+  /* sub-heading.md (21px / 30px) */
+  --font-sub-heading-md-size: 1.3125rem;
+  --font-sub-heading-md-height: 1.875rem;
+  /* heading.sm (20px / 29px) */
+  --font-heading-sm-size: 1.25rem;
+  --font-heading-sm-height: 1.8125rem;
+  /* body.lg (19px / 28px) */
+  --font-body-lg-size: 1.1875rem;
+  --font-body-lg-height: 1.75rem;
+  /* sub-body.lg (18px / 27px) */
+  --font-sub-body-lg-size: 1.125rem;
+  --font-sub-body-lg-height: 1.6875rem;
+  /* body.md (17px / 25.5px) */
+  --font-body-md-size: 1.0625rem;
+  --font-body-md-height: 1.5938rem;
+  /* sub-body.md (16px / 24px) */
+  --font-sub-body-md-size: 1rem;
+  --font-sub-body-md-height: 1.5rem;
+  /* body.sm (15px / 22.5px) */
+  --font-body-sm-size: 0.9375rem;
+  --font-body-sm-height: 1.4063rem;
+  /* sub-body.sm (14px / 21px) */
+  --font-sub-body-sm-size: 0.875rem;
+  --font-sub-body-sm-height: 1.3125rem;
+  /* caption.md (13px / 19.5px) */
+  --font-caption-md-size: 0.8125rem;
+  --font-caption-md-height: 1.2188rem;
+  /* sub-caption.md (12px / 18px) */
+  --font-sub-caption-md-size: 0.75rem;
+  --font-sub-caption-md-height: 1.125rem;
+  /* caption.sm (11px / 16.5px) */
+  --font-caption-sm-size: 0.6875rem;
+  --font-caption-sm-height: 1.0313rem;
+}

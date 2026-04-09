@@ -1,0 +1,9 @@
+/* Auto-generated. Do not edit. */
+:root {
+  --elevation-none: none;
+  --elevation-low: 0px 1px 3px 0px rgba(25, 31, 40, 0.08), 0px 1px 2px 0px rgba(25, 31, 40, 0.04);
+  --elevation-mid: 0px 2px 8px 0px rgba(25, 31, 40, 0.08), 0px 1px 4px 0px rgba(25, 31, 40, 0.04);
+  --elevation-high: 0px 8px 24px 0px rgba(25, 31, 40, 0.12), 0px 2px 8px 0px rgba(25, 31, 40, 0.04);
+  --elevation-highest: 0px 16px 48px 0px rgba(25, 31, 40, 0.16), 0px 4px 16px 0px rgba(25, 31, 40, 0.04);
+  --elevation-sticky: 0px 24px 64px 0px rgba(25, 31, 40, 0.2), 0px 8px 24px 0px rgba(25, 31, 40, 0.06);
+}

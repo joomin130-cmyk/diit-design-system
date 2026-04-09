@@ -1,0 +1,396 @@
+/* ── Input ── */
+
+.dds-input {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family);
+}
+
+/* ── Label (outside) ── */
+
+.dds-input__label {
+  color: var(--color-label-neutral);
+  /* caption.md.regular */
+  font-size: var(--font-caption-md-size);
+  line-height: var(--font-caption-md-height);
+  font-weight: var(--font-weight-regular);
+  padding-bottom: var(--spacing-4);
+}
+
+.dds-input--small .dds-input__label {
+  /* caption.sm.regular */
+  font-size: var(--font-caption-sm-size);
+  line-height: var(--font-caption-sm-height);
+  font-weight: var(--font-weight-regular);
+}
+
+/* ── Floating Label ── */
+
+.dds-input--floating .dds-input__container {
+  position: relative;
+  overflow: visible;
+}
+
+.dds-input__label--floating {
+  position: absolute;
+  left: var(--spacing-16);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transform-origin: left center;
+  /* body.md.regular — placeholder 크기로 시작 */
+  font-size: var(--font-body-md-size);
+  line-height: var(--font-body-md-height);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-label-assistive);
+  transition:
+    transform var(--motion-duration-normal) var(--motion-easing-decelerate),
+    font-size var(--motion-duration-normal) var(--motion-easing-decelerate),
+    color var(--motion-duration-normal) var(--motion-easing-decelerate);
+  z-index: 1;
+}
+
+/* floating: medium/small — body.sm 크기로 시작 */
+.dds-input--floating.dds-input--medium .dds-input__label--floating,
+.dds-input--floating.dds-input--small .dds-input__label--floating {
+  left: var(--spacing-16);
+  font-size: var(--font-body-sm-size);
+  line-height: var(--font-body-sm-height);
+}
+
+.dds-input--floating.dds-input--small .dds-input__label--floating {
+  left: var(--spacing-12);
+}
+
+/* hero floating — heading.sm 크기로 시작 */
+.dds-input--floating.dds-input--hero .dds-input__label--floating {
+  left: var(--spacing-24);
+  font-size: var(--font-heading-sm-size);
+  line-height: var(--font-heading-sm-height);
+  font-weight: var(--font-weight-medium);
+}
+
+/* floating: 올라간 상태 — top 기준으로 상단 배치 */
+.dds-input--label-floated .dds-input__label--floating {
+  top: var(--spacing-8);
+  transform: translateY(0) scale(0.75);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary-normal);
+}
+
+/* floating: 라벨이 올라간 후에만 padding-top 추가 (라벨 공간 확보) */
+.dds-input--label-floated.dds-input--large .dds-input__container {
+  padding-top: var(--spacing-24);
+}
+
+.dds-input--label-floated.dds-input--medium .dds-input__container {
+  padding-top: var(--spacing-16);
+}
+
+.dds-input--label-floated.dds-input--hero .dds-input__container {
+  padding-top: var(--spacing-32);
+}
+
+/* ── Input Container ── */
+
+.dds-input__container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--motion-duration-fast) var(--motion-easing-default);
+}
+
+/* ── ::after overlay (disabled 공통) ── */
+.dds-input__container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: transparent;
+  border-radius: inherit;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-default);
+}
+
+/* ── Variant: box ── */
+
+.dds-input--box .dds-input__container {
+  background: var(--color-fill-alternative);
+  border: var(--border-thin) solid var(--color-line-solid);
+}
+
+/* box radius — size별 스케일링 (Button/IconButton 일관성) */
+.dds-input--box.dds-input--large .dds-input__container {
+  border-radius: var(--radius-12);
+}
+
+.dds-input--box.dds-input--medium .dds-input__container {
+  border-radius: var(--radius-10);
+}
+
+.dds-input--box.dds-input--small .dds-input__container {
+  border-radius: var(--radius-8);
+}
+
+/* ── Variant: line (좌우 패딩 없음) ── */
+
+.dds-input--line .dds-input__container {
+  background: transparent;
+  border: none;
+  border-bottom: var(--border-medium) solid var(--color-line-solid);
+  border-radius: 0;
+}
+
+.dds-input--line.dds-input--large .dds-input__container,
+.dds-input--line.dds-input--medium .dds-input__container,
+.dds-input--line.dds-input--small .dds-input__container {
+  padding: 0 0 var(--spacing-4) 0;
+  min-height: auto;
+}
+
+/* line: label-input 간격 최소화 */
+.dds-input--line .dds-input__label {
+  padding-bottom: var(--spacing-4);
+}
+
+/* ── Variant: hero ── */
+
+.dds-input--hero .dds-input__container {
+  background: var(--color-fill-alternative);
+  border: none;
+  border-radius: var(--radius-16);
+}
+
+/* ── Sizes ── */
+
+.dds-input--large .dds-input__container {
+  min-height: 56px;
+  padding: var(--spacing-12) var(--spacing-16);
+}
+
+.dds-input--medium .dds-input__container {
+  min-height: 48px;
+  padding: var(--spacing-12) var(--spacing-16);
+}
+
+.dds-input--small .dds-input__container {
+  min-height: 36px;
+  padding: var(--spacing-8) var(--spacing-12);
+}
+
+/* hero는 size 무시, 자체 사이즈 */
+.dds-input--hero .dds-input__container {
+  min-height: 64px;
+  padding: var(--spacing-16) var(--spacing-24);
+}
+
+/* ── Input Field ── */
+
+.dds-input__field {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-label-normal);
+  font-family: inherit;
+  width: 100%;
+}
+
+/* body.lg.regular — large */
+.dds-input--large .dds-input__field {
+  font-size: var(--font-body-lg-size);
+  line-height: var(--font-body-lg-height);
+  font-weight: var(--font-weight-regular);
+}
+
+/* body.sm.regular — medium, small */
+.dds-input--medium .dds-input__field,
+.dds-input--small .dds-input__field {
+  font-size: var(--font-body-sm-size);
+  line-height: var(--font-body-sm-height);
+  font-weight: var(--font-weight-regular);
+}
+
+/* heading.sm.regular — hero */
+.dds-input--hero .dds-input__field {
+  font-size: var(--font-heading-sm-size);
+  line-height: var(--font-heading-sm-height);
+  font-weight: var(--font-weight-regular);
+}
+
+.dds-input__field::placeholder {
+  color: var(--color-label-assistive);
+}
+
+/* caret 색상 — focus 시 primary, error 시 error */
+.dds-input__field {
+  caret-color: var(--color-primary-normal);
+}
+
+.dds-input--error .dds-input__field {
+  caret-color: var(--color-status-error);
+}
+
+/* ── Prefix / Suffix ── */
+
+.dds-input__prefix,
+.dds-input__suffix {
+  color: var(--color-label-neutral);
+  flex-shrink: 0;
+  /* body.sm.regular — medium, small 기본값 */
+  font-size: var(--font-body-sm-size);
+  line-height: var(--font-body-sm-height);
+  font-weight: var(--font-weight-regular);
+}
+
+/* large — field와 동일하게 body.lg.regular */
+.dds-input--large .dds-input__prefix,
+.dds-input--large .dds-input__suffix {
+  font-size: var(--font-body-lg-size);
+  line-height: var(--font-body-lg-height);
+}
+
+.dds-input__prefix {
+  margin-right: var(--spacing-4);
+}
+
+.dds-input__suffix {
+  margin-left: var(--spacing-4);
+}
+
+/* ── Right Slot ── */
+
+.dds-input__right {
+  flex-shrink: 0;
+  margin-left: var(--spacing-8);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ── Clear / Toggle Buttons ── */
+
+.dds-input__clear-btn,
+.dds-input__toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--color-label-neutral);
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  transition: color var(--motion-duration-fast) var(--motion-easing-default);
+}
+
+.dds-input__clear-btn:hover,
+.dds-input__toggle-btn:hover {
+  color: var(--color-label-normal);
+}
+
+.dds-input__toggle-btn:disabled {
+  color: var(--color-label-disable);
+  cursor: not-allowed;
+}
+
+/* ── Bottom Row (helper + counter) ── */
+
+.dds-input__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  padding-top: var(--spacing-4);
+}
+
+.dds-input__helper {
+  color: var(--color-label-assistive);
+  /* caption.md.regular */
+  font-size: var(--font-caption-md-size);
+  line-height: var(--font-caption-md-height);
+  font-weight: var(--font-weight-regular);
+  flex: 1;
+  min-width: 0;
+}
+
+.dds-input__helper--error {
+  color: var(--color-status-error);
+}
+
+.dds-input__counter {
+  color: var(--color-label-neutral);
+  /* caption.md.regular */
+  font-size: var(--font-caption-md-size);
+  line-height: var(--font-caption-md-height);
+  font-weight: var(--font-weight-regular);
+  flex-shrink: 0;
+}
+
+/* ── States ── */
+
+/* Focus — border-color 변경 + label 색상 변경 (outline 없음) */
+.dds-input:focus-within .dds-input__label {
+  color: var(--color-primary-normal);
+}
+
+/* Focus — box (border 두께 증가) */
+.dds-input--box .dds-input__container:focus-within {
+  border-color: var(--color-primary-normal);
+  border-width: var(--border-medium);
+}
+
+/* Focus — line (border-bottom 두께 증가) */
+.dds-input--line .dds-input__container:focus-within {
+  border-bottom-color: var(--color-primary-normal);
+  border-bottom-width: var(--border-medium);
+}
+
+/* Error — label (focus보다 우선) */
+.dds-input--error .dds-input__label,
+.dds-input--error:focus-within .dds-input__label {
+  color: var(--color-status-error);
+}
+
+/* Error — box (focus보다 우선) */
+.dds-input--error.dds-input--box .dds-input__container,
+.dds-input--error.dds-input--box .dds-input__container:focus-within {
+  border-color: var(--color-status-error);
+  border-width: var(--border-medium);
+}
+
+/* Error — line (focus보다 우선) */
+.dds-input--error.dds-input--line .dds-input__container,
+.dds-input--error.dds-input--line .dds-input__container:focus-within {
+  border-bottom-color: var(--color-status-error);
+  border-bottom-width: var(--border-medium);
+}
+
+/* Disabled — ::after 오버레이 (opacity 사용 금지) */
+.dds-input--disabled {
+  pointer-events: none;
+}
+
+.dds-input--disabled .dds-input__container::after {
+  background-color: var(--color-interaction-disabled);
+}
+
+.dds-input--disabled .dds-input__field {
+  color: var(--color-label-disable);
+}
+
+.dds-input--disabled .dds-input__label {
+  color: var(--color-label-disable);
+}
+
+.dds-input--disabled .dds-input__prefix,
+.dds-input--disabled .dds-input__suffix {
+  color: var(--color-label-disable);
+}
+
+/* ReadOnly */
+.dds-input--readonly .dds-input__field {
+  cursor: default;
+}

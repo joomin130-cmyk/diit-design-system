@@ -1,86 +1,21 @@
 {
   "base": 4,
   "unit": "px",
+  "naming": "px-based — 값이 곧 이름. 확장 시 새 값을 추가하면 됨",
   "tokens": [
-    {
-      "name": "spacing.none",
-      "value": 0,
-      "role": "spacing.none",
-      "rationale": "간격 없음",
-      "constraints": {},
-      "spacing_source": "0"
-    },
-    {
-      "name": "spacing.micro",
-      "value": 2,
-      "role": "spacing.micro",
-      "rationale": "극소 간격. 컨테이너 내부 인셋 패딩, 세그먼트 컨트롤 내부 여백 등 시각적 미세 조정",
-      "constraints": { "usage": "컨테이너 인셋 패딩, 배지 수직 패딩 등 미세 여백" },
-      "spacing_source": "0.5"
-    },
-    {
-      "name": "spacing.xxs",
-      "value": 4,
-      "role": "spacing.xxs",
-      "rationale": "최소 간격. 아이콘과 텍스트, 인라인 요소 사이",
-      "constraints": { "usage": "아이콘-텍스트 간격, 뱃지 내부 패딩" },
-      "spacing_source": "1"
-    },
-    {
-      "name": "spacing.xs",
-      "value": 8,
-      "role": "spacing.xs",
-      "rationale": "매우 작은 간격. 관련 요소 간 밀접한 그룹핑",
-      "constraints": { "usage": "칩 내부 패딩, 인풋 내부 좌우 패딩" },
-      "spacing_source": "2"
-    },
-    {
-      "name": "spacing.sm",
-      "value": 12,
-      "role": "spacing.sm",
-      "rationale": "작은 간격. 같은 그룹 내 요소 간 간격",
-      "constraints": { "usage": "폼 필드 간 간격, 리스트 아이템 내부" },
-      "spacing_source": "3"
-    },
-    {
-      "name": "spacing.md",
-      "value": 16,
-      "role": "spacing.md",
-      "rationale": "기본 간격. 가장 범용적인 간격. 컴포넌트 내부 패딩",
-      "constraints": { "usage": "카드 패딩, 버튼 좌우 패딩, 기본 여백" },
-      "spacing_source": "4"
-    },
-    {
-      "name": "spacing.lg",
-      "value": 24,
-      "role": "spacing.lg",
-      "rationale": "큰 간격. 섹션 내 그룹 간 분리",
-      "constraints": { "usage": "섹션 내 그룹 구분, 카드 간 간격" },
-      "spacing_source": "6"
-    },
-    {
-      "name": "spacing.xl",
-      "value": 32,
-      "role": "spacing.xl",
-      "rationale": "매우 큰 간격. 섹션 간 분리",
-      "constraints": { "usage": "섹션 간 간격, 페이지 좌우 마진" },
-      "spacing_source": "8"
-    },
-    {
-      "name": "spacing.xxl",
-      "value": 48,
-      "role": "spacing.xxl",
-      "rationale": "최대 간격. 주요 섹션 간 큰 분리",
-      "constraints": { "usage": "페이지 섹션 간 간격, 히어로 영역 패딩" },
-      "spacing_source": "12"
-    },
-    {
-      "name": "spacing.xxxl",
-      "value": 64,
-      "role": "spacing.xxxl",
-      "rationale": "초대형 간격. 페이지 레벨 여백",
-      "constraints": { "usage": "페이지 상하 마진, 랜딩 섹션 간격" },
-      "spacing_source": "16"
-    }
+    { "name": "spacing.0", "value": 0, "rationale": "간격 없음" },
+    { "name": "spacing.2", "value": 2, "rationale": "극소 간격. 컨테이너 인셋 패딩, 배지 수직 패딩" },
+    { "name": "spacing.4", "value": 4, "rationale": "최소 간격. 아이콘-텍스트 간격, 인라인 요소 사이" },
+    { "name": "spacing.6", "value": 6, "rationale": "xxs와 xs 사이. 버튼 아이콘-텍스트, 라벨-인풋 간격" },
+    { "name": "spacing.8", "value": 8, "rationale": "매우 작은 간격. 칩 내부 패딩, 인풋 내부 좌우 패딩" },
+    { "name": "spacing.10", "value": 10, "rationale": "xs와 sm 사이. 리스트 아이템 패딩, 컴포넌트 수직 간격" },
+    { "name": "spacing.12", "value": 12, "rationale": "작은 간격. 폼 필드 간 간격, 리스트 아이템 내부" },
+    { "name": "spacing.14", "value": 14, "rationale": "sm과 md 사이. 컴포넌트 내부 패딩 미세 조정" },
+    { "name": "spacing.16", "value": 16, "rationale": "기본 간격. 카드 패딩, 버튼 좌우 패딩, 기본 여백" },
+    { "name": "spacing.20", "value": 20, "rationale": "md와 lg 사이. 카드 large 패딩 등 중간 여백" },
+    { "name": "spacing.24", "value": 24, "rationale": "큰 간격. 섹션 내 그룹 구분, 카드 간 간격" },
+    { "name": "spacing.32", "value": 32, "rationale": "매우 큰 간격. 섹션 간 간격, 페이지 좌우 마진" },
+    { "name": "spacing.48", "value": 48, "rationale": "최대 간격. 페이지 섹션 간 간격, 히어로 영역 패딩" },
+    { "name": "spacing.64", "value": 64, "rationale": "초대형 간격. 페이지 상하 마진, 랜딩 섹션 간격" }
   ]
 }

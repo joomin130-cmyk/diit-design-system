@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@dds/components": ["./src/components"],
+      "@dds/components/*": ["./src/components/*"],
+      "@dds/tokens": ["./src/tokens"],
+      "@dds/tokens/*": ["./src/tokens/*"]
+    }
+  },
+  "include": ["src/**/*"]
+}

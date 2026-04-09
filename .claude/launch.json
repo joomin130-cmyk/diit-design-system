@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "docs",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-c", "import http.server, socketserver, os; os.chdir('docs'); handler = http.server.SimpleHTTPRequestHandler; httpd = socketserver.TCPServer(('', int(os.environ.get('PORT', 3456))), handler); print(f'Serving on port {httpd.server_address[1]}'); httpd.serve_forever()"],
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": ["-c", "export PATH=/opt/homebrew/bin:$PATH && npx vite --port ${PORT:-3456}"],
       "port": 3456,
       "autoPort": true
     }

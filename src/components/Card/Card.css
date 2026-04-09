@@ -1,0 +1,121 @@
+/* ── Card ── */
+.dds-card {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ── Variant: outlined ── */
+.dds-card--outlined {
+  background: var(--color-background-elevated);
+  border: var(--border-thin) solid var(--color-line-normal);
+}
+
+/* ── Variant: elevated ── */
+.dds-card--elevated {
+  background: var(--color-background-elevated);
+  border: none;
+  box-shadow: var(--elevation-low);
+}
+
+/* ── Variant: surface ── */
+.dds-card--surface {
+  background: var(--color-background-elevated);
+  border: none;
+}
+
+/* ── Variant: filled ── */
+.dds-card--filled {
+  background: var(--color-fill-normal);
+  border: none;
+}
+
+/* ── Variant: glass ── */
+.dds-card--glass {
+  background: var(--color-material-regular);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(253, 253, 255, 0.75);
+  box-shadow: 0px 16px 60px rgba(0, 27, 55, 0.1);
+}
+
+/* ── Sizes ── */
+.dds-card--large {
+  padding: var(--spacing-20);
+  border-radius: var(--radius-20);
+}
+
+.dds-card--medium {
+  padding: var(--spacing-16);
+  border-radius: var(--radius-16);
+}
+
+.dds-card--small {
+  padding: var(--spacing-12);
+  border-radius: var(--radius-12);
+}
+
+/* ── No padding ── */
+.dds-card--no-padding {
+  padding: 0;
+}
+
+/* ── Header ── */
+.dds-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  margin-bottom: var(--spacing-12);
+}
+
+.dds-card__header:last-child {
+  margin-bottom: 0;
+}
+
+.dds-card__header-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+.dds-card__title {
+  font-family: var(--font-family);
+  color: var(--color-label-normal);
+}
+
+/* ── Title sizes ── */
+.dds-card__title--lg {
+  /* sub-body.lg.semibold */
+  font-size: var(--font-sub-body-lg-size);
+  line-height: var(--font-sub-body-lg-height);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dds-card__title--md {
+  /* body.sm.semibold */
+  font-size: var(--font-body-sm-size);
+  line-height: var(--font-body-sm-height);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dds-card__title--sm {
+  /* caption.md.semibold */
+  font-size: var(--font-caption-md-size);
+  line-height: var(--font-caption-md-height);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dds-card__description {
+  /* caption.md.regular */
+  font-family: var(--font-family);
+  font-size: var(--font-caption-md-size);
+  line-height: var(--font-caption-md-height);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-label-neutral);
+}
+
+.dds-card__action {
+  flex-shrink: 0;
+}

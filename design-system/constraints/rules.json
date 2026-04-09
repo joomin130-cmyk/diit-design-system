@@ -11,7 +11,7 @@
     },
     {
       "id": "danger-confirm",
-      "description": "비가역적 액션에 primary.normal 사용 금지 — status.error 사용",
+      "description": "비가역적 액션에 primary.normal 사용 금지 — error.normal 사용",
       "target": "primary.normal",
       "rule": "forbidden_when",
       "value": "consequence=irreversible without confirm-dialog",
@@ -31,12 +31,12 @@
     {
       "id": "contrast-aa-primary",
       "description": "primary 토큰은 static.white 위에서 WCAG AA 준수",
-      "target": ["primary.normal", "primary.strong", "primary.heavy"],
+      "target": ["palette.*.base"],
       "rule": "min_contrast_ratio",
       "value": 4.5,
       "against": "static.white",
       "severity": "error",
-      "rationale": "버튼 텍스트 가독성 보장"
+      "rationale": "fill 버튼 위 흰 텍스트 가독성 보장"
     },
     {
       "id": "status-pairing",
@@ -153,6 +153,27 @@
       "value": { "width": 120, "height": 48 },
       "severity": "warning",
       "rationale": "요소보다 큰 radius는 의도치 않은 형태를 만든다"
+    },
+    {
+      "id": "palette-weak-text-contrast",
+      "description": "palette weak-text는 weak-bg 모든 상태(default/hover/pressed)에서 WCAG AA 준수",
+      "target": ["palette.*.heavy"],
+      "rule": "min_contrast_ratio",
+      "value": 4.5,
+      "against": ["palette.*.weak-bg", "palette.*.weak-bg-hover", "palette.*.weak-bg-pressed"],
+      "severity": "error",
+      "rationale": "빌드 타임에 자동 검증. weak 텍스트는 모든 인터랙션 상태에서 읽을 수 있어야 한다",
+      "enforced_by": "build-tokens.ts"
+    },
+    {
+      "id": "palette-hover-same-family",
+      "description": "palette 색상의 hover/pressed는 같은 색상 계열에서 파생되어야 한다",
+      "target": ["palette.*.hover", "palette.*.pressed"],
+      "rule": "derived_from",
+      "value": "palette.*.base via darken()",
+      "severity": "error",
+      "rationale": "hover 시 회색이 아닌 같은 색상 계열로 변화해야 자연스러운 피드백",
+      "enforced_by": "build-tokens.ts"
     },
     {
       "id": "border-color-pairing",
