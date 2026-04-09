@@ -1,0 +1,229 @@
+/* ── SegmentedControl ── */
+.dds-sc {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-fill-normal);
+  font-family: var(--font-family);
+}
+
+/* ── Sizes ── */
+.dds-sc--small {
+  height: 40px;
+  padding: var(--spacing-4);
+  border-radius: var(--radius-10);
+  /* body.sm.medium */
+  font-size: var(--font-body-sm-size);
+  line-height: var(--font-body-sm-height);
+  font-weight: var(--font-weight-medium);
+}
+
+.dds-sc--large {
+  height: 48px;
+  padding: var(--spacing-4);
+  border-radius: var(--radius-10);
+  /* body.md.medium */
+  font-size: var(--font-body-md-size);
+  line-height: var(--font-body-md-height);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ── Track (scroll container) ── */
+.dds-sc__track {
+  height: 100%;
+  flex: 1;
+  min-width: 0;
+}
+
+/* fluid: 가로 스크롤 — track에서 radius 클리핑 처리 */
+.dds-sc--fluid .dds-sc__track {
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: inherit;
+}
+
+.dds-sc--fluid .dds-sc__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Content wrapper — indicator의 absolute 기준점, 스크롤과 함께 이동 ── */
+.dds-sc__content {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  min-width: 100%;
+}
+
+/* ── Indicator (sliding background) ── */
+.dds-sc__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--color-background-elevated);
+  box-shadow: var(--elevation-low);
+  pointer-events: none;
+  /* spring easing for slide */
+  transition: transform var(--motion-duration-normal) var(--motion-easing-spring),
+    width var(--motion-duration-normal) var(--motion-easing-spring);
+  will-change: transform, width;
+}
+
+.dds-sc--small .dds-sc__indicator {
+  border-radius: var(--radius-8);
+}
+
+.dds-sc--large .dds-sc__indicator {
+  border-radius: var(--radius-8);
+}
+
+/* ── Item ── */
+.dds-sc__item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  color: var(--color-label-assistive);
+  overflow: hidden;
+  flex-shrink: 0;
+  /* release: spring overshoot */
+  transition:
+    color var(--motion-duration-fast) var(--motion-easing-default),
+    transform var(--motion-duration-expressive) var(--motion-easing-spring);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* fixed alignment: 아이템 동일 너비 */
+.dds-sc--fixed .dds-sc__item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* fluid alignment: 콘텐츠에 맞춤 */
+.dds-sc--fluid .dds-sc__item {
+  flex: 0 0 auto;
+}
+
+/* Item sizes — typography inherited from .dds-sc--{size} */
+.dds-sc__item--small {
+  height: 100%;
+  padding: var(--spacing-0) var(--spacing-12);
+  border-radius: var(--radius-8);
+}
+
+.dds-sc__item--large {
+  height: 100%;
+  padding: var(--spacing-0) var(--spacing-16);
+  border-radius: var(--radius-8);
+}
+
+/* ── Item states ── */
+.dds-sc__item--selected {
+  color: var(--color-label-normal);
+}
+
+/* hover overlay (비-palette → ::after) */
+.dds-sc__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: transparent;
+  border-radius: inherit;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-default);
+}
+
+.dds-sc__item:not(:disabled):not(.dds-sc__item--selected):hover::after {
+  background-color: var(--color-interaction-hover);
+}
+
+.dds-sc__item:not(:disabled):not(.dds-sc__item--selected):active::after {
+  background-color: var(--color-interaction-pressed);
+}
+
+/* press feedback */
+.dds-sc__item:active:not(:disabled) {
+  transform: scale(var(--motion-scale-press-sm));
+  transition:
+    color var(--motion-duration-fast) var(--motion-easing-default),
+    transform var(--motion-duration-fast) var(--motion-easing-default);
+}
+
+/* ── Item label ── */
+.dds-sc__item-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Focus ── */
+.dds-sc__item:focus-visible {
+  outline: var(--border-medium) solid var(--color-primary-normal);
+  outline-offset: calc(-1 * var(--spacing-2));
+}
+
+/* ── Disabled ── */
+.dds-sc--disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.dds-sc--disabled::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--color-interaction-disabled);
+  border-radius: inherit;
+  z-index: 2;
+}
+
+/* ── Scroll button ── */
+.dds-sc__scroll-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 48px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background: transparent;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to right, black 40%, transparent);
+  mask-image: linear-gradient(to right, black 40%, transparent);
+  color: var(--color-label-neutral);
+  padding: 0 0 0 var(--spacing-8);
+  border-radius: inherit;
+}
+
+.dds-sc__scroll-btn:hover {
+  color: var(--color-label-normal);
+}
+
+/* ── prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .dds-sc__indicator {
+    transition: none;
+  }
+
+  .dds-sc__item {
+    transition: none;
+  }
+}

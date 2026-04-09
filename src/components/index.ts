@@ -22,6 +22,9 @@ export type { CardProps, CardVariant, CardSize } from "./Card/index.js";
 export { StatItem, StatItemMeta } from "./StatItem/index.js";
 export type { StatItemProps, StatItemSize } from "./StatItem/index.js";
 
+export { SegmentedControl, SegmentedControlItem, SegmentedControlMeta } from "./SegmentedControl/index.js";
+export type { SegmentedControlProps, SegmentedControlItemProps, SegmentedControlSize, SegmentedControlAlignment } from "./SegmentedControl/index.js";
+
 export type { ComponentMeta } from "./meta.js";
 
 import { ButtonMeta } from "./Button/index.js";
@@ -32,5 +35,6 @@ import { BadgeMeta } from "./Badge/index.js";
 import { CheckboxMeta } from "./Checkbox/index.js";
 import { CardMeta } from "./Card/index.js";
 import { StatItemMeta } from "./StatItem/index.js";
+import { SegmentedControlMeta } from "./SegmentedControl/index.js";
 
-export const ALL_COMPONENT_META = [ButtonMeta, IconButtonMeta, InputMeta, MenuMeta, BadgeMeta, CheckboxMeta, CardMeta, StatItemMeta];
+export const ALL_COMPONENT_META = [ButtonMeta, IconButtonMeta, InputMeta, MenuMeta, BadgeMeta, CheckboxMeta, CardMeta, StatItemMeta, SegmentedControlMeta];

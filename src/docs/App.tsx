@@ -10,7 +10,7 @@ import {
   SEMANTIC_BORDER,
   CONSTRAINTS,
 } from "./data/tokens";
-import { Button, IconButton, Input, InputClearable, InputPassword, Menu, Badge, BadgeGroup, Checkbox, Card, StatItem } from "@dds/components";
+import { Button, IconButton, Input, InputClearable, InputPassword, Menu, Badge, BadgeGroup, Checkbox, Card, StatItem, SegmentedControl } from "@dds/components";
 import { Pencil, Copy, Trash2, Ban, ChevronDown, Settings, ExternalLink } from "lucide-react";
 
 // --- Helpers ---
@@ -626,6 +626,69 @@ function CardPlayground() {
   );
 }
 
+function SegmentedControlPreview() {
+  const [val1, setVal1] = useState("item1");
+  const [val2, setVal2] = useState("item1");
+  const [val3, setVal3] = useState("item1");
+  const [val4, setVal4] = useState("item1");
+
+  return (
+    <div className="preview-box">
+      <div className="preview-section">
+        <div className="preview-section-title">Small (default)</div>
+        <SegmentedControl size="small" value={val1} onChange={setVal1}>
+          <SegmentedControl.Item value="item1">아이템1</SegmentedControl.Item>
+          <SegmentedControl.Item value="item2">아이템2</SegmentedControl.Item>
+          <SegmentedControl.Item value="item3">아이템3</SegmentedControl.Item>
+        </SegmentedControl>
+      </div>
+      <div className="preview-section">
+        <div className="preview-section-title">Large</div>
+        <SegmentedControl size="large" value={val2} onChange={setVal2}>
+          <SegmentedControl.Item value="item1">아이템1</SegmentedControl.Item>
+          <SegmentedControl.Item value="item2">아이템2</SegmentedControl.Item>
+          <SegmentedControl.Item value="item3">아이템3</SegmentedControl.Item>
+        </SegmentedControl>
+      </div>
+      <div className="preview-section">
+        <div className="preview-section-title">Fixed alignment (동일 너비)</div>
+        <div style={{ width: 320 }}>
+          <SegmentedControl size="small" alignment="fixed" value={val3} onChange={setVal3} style={{ width: "100%" }}>
+            <SegmentedControl.Item value="item1">일간</SegmentedControl.Item>
+            <SegmentedControl.Item value="item2">주간</SegmentedControl.Item>
+            <SegmentedControl.Item value="item3">월간</SegmentedControl.Item>
+          </SegmentedControl>
+        </div>
+      </div>
+      <div className="preview-section">
+        <div className="preview-section-title">Fluid alignment (스크롤)</div>
+        <div style={{ width: 320 }}>
+          <SegmentedControl size="small" alignment="fluid" value={val4} onChange={setVal4} style={{ width: "100%" }}>
+            <SegmentedControl.Item value="item1">아이템1</SegmentedControl.Item>
+            <SegmentedControl.Item value="item2">아이템2</SegmentedControl.Item>
+            <SegmentedControl.Item value="item3">아이템3</SegmentedControl.Item>
+            <SegmentedControl.Item value="item4">아이템4</SegmentedControl.Item>
+            <SegmentedControl.Item value="item5">아이템5</SegmentedControl.Item>
+            <SegmentedControl.Item value="item6">아이템6</SegmentedControl.Item>
+            <SegmentedControl.Item value="item7">아이템7</SegmentedControl.Item>
+            <SegmentedControl.Item value="item8">아이템8</SegmentedControl.Item>
+            <SegmentedControl.Item value="item9">아이템9</SegmentedControl.Item>
+            <SegmentedControl.Item value="item10">아이템10</SegmentedControl.Item>
+          </SegmentedControl>
+        </div>
+      </div>
+      <div className="preview-section">
+        <div className="preview-section-title">Disabled</div>
+        <SegmentedControl size="small" defaultValue="item1" disabled>
+          <SegmentedControl.Item value="item1">아이템1</SegmentedControl.Item>
+          <SegmentedControl.Item value="item2">아이템2</SegmentedControl.Item>
+          <SegmentedControl.Item value="item3">아이템3</SegmentedControl.Item>
+        </SegmentedControl>
+      </div>
+    </div>
+  );
+}
+
 function StatItemPlayground() {
   const [size, setSize] = useState<"lg" | "md" | "sm">("lg");
   const [badgePos, setBadgePos] = useState<"inline" | "end">("inline");
@@ -1108,6 +1171,10 @@ function ComponentPreview({ compName }: { compName: string }) {
       </div>
       </>
     );
+  }
+
+  if (id === "segmented-control") {
+    return <SegmentedControlPreview />;
   }
 
   return null;
