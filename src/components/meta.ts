@@ -11,12 +11,14 @@ export interface ComponentMeta {
   variants?: Record<string, {
     description: string;
     tokens?: Record<string, any>;
+    [key: string]: any;
   }>;
 
   tokens?: Record<string, any>;
   sizes?: Record<string, any>;
   states?: Record<string, any>;
   display?: Record<string, string>;
+  responsive?: Record<string, any>;
   anatomy?: Record<string, any>;
   subComponents?: Record<string, any>;
   accessibility?: Record<string, any>;
@@ -27,6 +29,7 @@ export interface ComponentMeta {
     easing?: string;
     type?: string;
     rationale: string;
+    [key: string]: any;
   }>;
 
   constraints?: Array<{
@@ -51,4 +54,15 @@ export interface ComponentMeta {
     level: string;
     description: string;
   }>;
+
+  /** 다른 컴포넌트와의 관계. 역할이 겹칠 수 있는 컴포넌트 간 선택 기준 */
+  relationships?: Record<string, {
+    summary: string;
+    rules?: string[];
+    decision?: string[];
+    [key: string]: any;
+  }>;
+
+  /** 컴포넌트별 추가 메타 필드 — 새로운 사양 카테고리(customProperties 등)를 허용 */
+  [key: string]: any;
 }

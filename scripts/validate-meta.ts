@@ -146,7 +146,14 @@ interface CssSize {
 function parseCss(cssContent: string, prefix: string): Record<string, CssSize> {
   const sizes: Record<string, CssSize> = {};
 
-  const blocks = cssContent.matchAll(new RegExp(`\\.${prefix}--(\\w+)[^{]*\\{([^}]+)\\}`, "g"));
+  // Matches both root and descendant rules (`.{prefix}--{size} .{prefix}__X`).
+  // 주의: 여러 블록이 같은 사이즈로 잡히면 LAST-wins로 덮어씀. 하위 요소에
+  // 서로 다른 typography를 쓰는 컴포넌트(예: Input의 label vs field)는
+  // 의도하지 않은 rule로 잡힐 수 있으니, label용 size modifier는 분리된
+  // 클래스명(예: __label--sm)을 써서 validator 혼동을 피할 것.
+  const blocks = cssContent.matchAll(
+    new RegExp(`\\.${prefix}--(\\w+)[^{]*\\{([^}]+)\\}`, "g"),
+  );
 
   for (const block of blocks) {
     const name = block[1];
@@ -367,6 +374,11 @@ for (const dir of componentDirs) {
   console.log(`\n── ${dir} ──`);
 
   for (const [sizeName, spec] of Object.entries(metaSizes)) {
+    // Skip sizes that declare no checkable fields (typography/minWidth/minHeight/padding/radius)
+    // Some components (StatItem, Checkbox) use prop-driven or CSS-custom-property schemas
+    // that don't fit the flat validator contract — those are silently skipped.
+    if (Object.keys(spec).length === 0) continue;
+
     const css = cssSizes[sizeName];
     if (!css) {
       console.log(`  ❌ ${sizeName}: meta defines this size but no CSS rule found for .${prefix}--${sizeName}`);

@@ -1,6 +1,5 @@
 import type { ReactNode, ButtonHTMLAttributes } from "react";
 import type { ComponentMeta } from "../meta.js";
-import "./IconButton.css";
 
 // ── Spec ──────────────────────────────────────────────────────
 export const meta = {

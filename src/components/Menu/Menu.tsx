@@ -22,7 +22,7 @@ import {
   type Placement,
 } from "@floating-ui/react";
 import type { ComponentMeta } from "../meta.js";
-import "./Menu.css";
+import { usePanelTransition } from "../_shared/usePanelTransition.js";
 
 // ── Spec ──────────────────────────────────────────────────────
 export const meta = {
@@ -72,10 +72,10 @@ export const meta = {
         "300ms + 감속 커브로 부드러운 등장. scale(0.75→1) + opacity(0→1). transform-origin이 placement에 따라 모서리를 기준으로 펼쳐짐",
     },
     close: {
-      duration: "duration.fast",
-      easing: "easing.accelerate",
+      duration: "duration.expressive",
+      easing: "easing.default",
       rationale:
-        "80ms + 가속 커브로 빠른 퇴장. 닫힘은 즉각적이어야 다음 행동을 방해하지 않는다",
+        "240ms + default 커브로 열림의 부드러운 역재생. scale 1→0.75로 bottom-left 원점까지 축소되어 '나온 곳으로 되돌아가는' 느낌. 이전 80ms close는 너무 경쾌해 단절감이 있었음",
     },
     itemHover: {
       duration: "duration.fast",
@@ -308,6 +308,7 @@ interface MenuContextValue {
   refs: ReturnType<typeof useFloating>["refs"];
   floatingStyles: React.CSSProperties;
   context: ReturnType<typeof useFloating>["context"];
+  isPositioned: boolean;
   placement: Placement;
   setPlacement: (p: Placement) => void;
 }
@@ -373,6 +374,7 @@ function MenuRoot({
         refs: floating.refs,
         floatingStyles: floating.floatingStyles,
         context: floating.context,
+        isPositioned: floating.isPositioned,
         placement: floating.placement,
         setPlacement: setFloatingPlacement,
       }}
@@ -409,10 +411,14 @@ function MenuContent({
   className = "",
   children,
 }: MenuContentProps) {
-  const { open, refs, floatingStyles, getFloatingProps, context, setPlacement } = useMenu();
-  const [closing, setClosing] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const { open, refs, floatingStyles, getFloatingProps, context, isPositioned, setPlacement } = useMenu();
+
+  // 공용 훅: Floating UI가 위치를 측정한 뒤에만 --open 클래스를 플립
+  // (첫 open 시 좌측 상단에서 날아오는 버그 방지 — 두 번째 open과 동일하게 동작)
+  const { visible, open: mounted, closing } = usePanelTransition({
+    open,
+    isPositioned,
+  });
 
   // placement prop을 Floating UI에 동기화
   useEffect(() => {
@@ -421,29 +427,9 @@ function MenuContent({
   const itemsRef = useRef<HTMLDivElement[]>([]);
   const activeIndexRef = useRef(-1);
 
-  // ── Open/close animation ──
+  // 패널 열릴 때 keyboard nav 인덱스 초기화
   useEffect(() => {
-    if (open) {
-      setClosing(false);
-      setMounted(false);
-      setVisible(true);
-      activeIndexRef.current = -1;
-      // 1프레임 후 mounted=true → --open 클래스 추가 → transition 시작
-      const raf = requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setMounted(true);
-        });
-      });
-      return () => cancelAnimationFrame(raf);
-    } else if (visible) {
-      setMounted(false);
-      setClosing(true);
-      const timer = setTimeout(() => {
-        setClosing(false);
-        setVisible(false);
-      }, 80); // duration.fast와 맞춤
-      return () => clearTimeout(timer);
-    }
+    if (open) activeIndexRef.current = -1;
   }, [open]);
 
   // ── Keyboard navigation ──
@@ -508,6 +494,8 @@ function MenuContent({
   if (!visible && !closing) return null;
 
   // ── Transform origin based on actual placement from Floating UI ──
+  // 원칙: 패널의 scale 원점은 트리거와 가장 가까운 모서리.
+  // 그래야 트리거에서 피어오르듯 자연스럽게 펼쳐진다 (Radix/shadcn/Apple HIG 표준)
   const transformOriginMap: Record<string, string> = {
     "top": "bottom center",
     "top-start": "bottom left",
@@ -536,10 +524,13 @@ function MenuContent({
 
   const actualPlacement = context.placement || placement;
 
-  // Floating UI의 transform에 scale 합성
-  const scaleValue = isOpen ? 1 : 0.75;
+  // scale은 transform에 직접 조립. CSS 'scale' 개별 속성은 translate와
+  // 합성 순서가 scale*translate가 되어 translate 값 자체가 스케일되는
+  // 문제가 있음 (top-left가 (X, Y) → (X*S, Y*S)로 이동). transform: translate()
+  // scale()로 한 번에 쓰면 오른쪽부터 적용돼서 로컬 (0,0)이 항상 (X, Y)로 유지됨.
+  const scaleVal = closing ? 0.75 : mounted ? 1 : 0.75;
   const baseTransform = floatingStyles.transform || "";
-  const combinedTransform = `${baseTransform} scale(${scaleValue})`;
+  const composedTransform = `${baseTransform} scale(${scaleVal})`;
 
   return (
     <FloatingPortal>
@@ -549,7 +540,7 @@ function MenuContent({
           className={contentCls}
           style={{
             ...floatingStyles,
-            transform: combinedTransform,
+            transform: composedTransform,
             transformOrigin: transformOriginMap[actualPlacement] || "top left",
           }}
           {...getFloatingProps({

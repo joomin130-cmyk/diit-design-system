@@ -1,6 +1,5 @@
 import type { ReactNode, HTMLAttributes } from "react";
 import type { ComponentMeta } from "../meta.js";
-import "./Badge.css";
 
 // ── Spec ──────────────────────────────────────────────────────
 export const meta = {

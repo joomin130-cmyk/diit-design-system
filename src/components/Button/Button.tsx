@@ -1,6 +1,5 @@
 import type { ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes } from "react";
 import type { ComponentMeta } from "../meta.js";
-import "./Button.css";
 
 // ── Spec ──────────────────────────────────────────────────────
 export const meta = {
@@ -68,7 +67,7 @@ export const meta = {
   },
   sizes: {
     xlarge: {
-      typography: "body.sm.medium",
+      typography: "body.md.medium",
       minWidth: 120,
       minHeight: 56,
       padding: { vertical: "spacing.12", horizontal: "spacing.24" },
@@ -77,7 +76,7 @@ export const meta = {
       rationale: "기본 사이즈. 모바일 터치 타깃(56px) 충족. 가장 자주 사용",
     },
     large: {
-      typography: "body.sm.medium",
+      typography: "body.md.medium",
       minWidth: 100,
       minHeight: 48,
       padding: { vertical: "spacing.8", horizontal: "spacing.16" },
@@ -96,7 +95,7 @@ export const meta = {
     },
     small: {
       typography: "caption.md.medium",
-      minWidth: 64,
+      minWidth: 50,
       minHeight: 32,
       padding: { vertical: "spacing.2", horizontal: "spacing.10" },
       radius: "radius.8",
@@ -195,6 +194,7 @@ export interface ButtonBaseProps {
   size?: ButtonSize;
   display?: ButtonDisplay;
   loading?: boolean;
+  disabled?: boolean;
   /** ReactNode 아이콘 (SVG 컴포넌트, 라이브러리 아이콘 등) */
   icon?: ReactNode;
   /** 이미지 URL (SVG, PNG 등). icon과 src 중 하나만 사용 */

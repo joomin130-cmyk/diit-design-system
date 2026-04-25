@@ -8,19 +8,54 @@
 /* ── Label ── */
 .dds-stat__label {
   color: var(--color-label-neutral);
+  /* 오버라이드: --stat-label-size, --stat-label-height, --stat-label-weight */
+  font-size: var(--stat-label-size);
+  line-height: var(--stat-label-height);
+  font-weight: var(--stat-label-weight);
 }
 
 /* ── Value row ── */
 .dds-stat__value-row {
   display: inline-flex;
   align-items: last baseline;
-  gap: var(--spacing-2);
+  gap: var(--spacing-0);
 }
 
 /* ── Value ── */
 .dds-stat__value {
   color: var(--color-label-normal);
+  font-variant-numeric: tabular-nums;
 }
+
+/* ── Rolling digit (odometer) ── */
+.dds-stat__rolling-digit {
+  display: inline-block;
+  position: relative;
+  clip-path: inset(0);
+}
+
+.dds-stat__rolling-spacer {
+  display: block;
+  visibility: hidden;
+  line-height: inherit;
+}
+
+.dds-stat__rolling-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.dds-stat__rolling-num {
+  display: block;
+  text-align: center;
+  line-height: inherit;
+}
+
+/* prefers-reduced-motion은 src/tokens/motion.css의 글로벌 규칙이
+   --motion-duration-*를 0ms로 만들어 transition을 자동 instant 처리 */
 
 /* ── Unit ── */
 .dds-stat__unit {
@@ -77,12 +112,15 @@
 }
 
 /* ── Size: lg ── */
+.dds-stat--lg {
+  /* label 기본값: body.sm.regular */
+  --stat-label-size: var(--font-body-sm-size);
+  --stat-label-height: var(--font-body-sm-height);
+  --stat-label-weight: var(--font-weight-regular);
+}
+
 .dds-stat--lg .dds-stat__label {
-  /* body.sm.regular */
-  font-size: var(--font-body-sm-size);
-  line-height: var(--font-body-sm-height);
-  font-weight: var(--font-weight-regular);
-  margin-bottom: var(--spacing-6);
+  margin-bottom: var(--spacing-2);
 }
 
 .dds-stat--lg .dds-stat__value {
@@ -93,10 +131,10 @@
 }
 
 .dds-stat--lg .dds-stat__unit {
-  /* body.md.regular */
-  font-size: var(--font-body-md-size);
-  line-height: var(--font-body-md-height);
-  font-weight: var(--font-weight-regular);
+  /* body.lg.semibold */
+  font-size: var(--font-body-lg-size);
+  line-height: var(--font-body-lg-height);
+  font-weight: var(--font-weight-semibold);
 }
 
 .dds-stat--lg .dds-stat__value-row {
@@ -111,12 +149,15 @@
 }
 
 /* ── Size: md ── */
+.dds-stat--md {
+  /* label 기본값: caption.md.regular */
+  --stat-label-size: var(--font-caption-md-size);
+  --stat-label-height: var(--font-caption-md-height);
+  --stat-label-weight: var(--font-weight-regular);
+}
+
 .dds-stat--md .dds-stat__label {
-  /* caption.md.regular */
-  font-size: var(--font-caption-md-size);
-  line-height: var(--font-caption-md-height);
-  font-weight: var(--font-weight-regular);
-  margin-bottom: var(--spacing-4);
+  margin-bottom: var(--spacing-2);
 }
 
 .dds-stat--md .dds-stat__value {
@@ -127,10 +168,10 @@
 }
 
 .dds-stat--md .dds-stat__unit {
-  /* body.sm.regular */
-  font-size: var(--font-body-sm-size);
-  line-height: var(--font-body-sm-height);
-  font-weight: var(--font-weight-regular);
+  /* body.md.semibold */
+  font-size: var(--font-body-md-size);
+  line-height: var(--font-body-md-height);
+  font-weight: var(--font-weight-semibold);
 }
 
 .dds-stat--md .dds-stat__value-row {
@@ -145,12 +186,15 @@
 }
 
 /* ── Size: sm ── */
+.dds-stat--sm {
+  /* label 기본값: caption.sm.regular */
+  --stat-label-size: var(--font-caption-sm-size);
+  --stat-label-height: var(--font-caption-sm-height);
+  --stat-label-weight: var(--font-weight-regular);
+}
+
 .dds-stat--sm .dds-stat__label {
-  /* caption.sm.regular */
-  font-size: var(--font-caption-sm-size);
-  line-height: var(--font-caption-sm-height);
-  font-weight: var(--font-weight-regular);
-  margin-bottom: var(--spacing-2);
+  margin-bottom: var(--spacing-0);
 }
 
 .dds-stat--sm .dds-stat__value {
@@ -161,10 +205,10 @@
 }
 
 .dds-stat--sm .dds-stat__unit {
-  /* caption.md.regular */
-  font-size: var(--font-caption-md-size);
-  line-height: var(--font-caption-md-height);
-  font-weight: var(--font-weight-regular);
+  /* body.sm.semibold */
+  font-size: var(--font-body-sm-size);
+  line-height: var(--font-body-sm-height);
+  font-weight: var(--font-weight-semibold);
 }
 
 .dds-stat--sm .dds-stat__value-row {

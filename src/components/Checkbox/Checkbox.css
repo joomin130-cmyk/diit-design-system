@@ -268,8 +268,8 @@
    Focus
    ═══════════════════════════════════════════════ */
 .dds-checkbox__input:focus-visible+.dds-checkbox__control {
-  outline: var(--border-medium) solid var(--color-primary-normal);
-  outline-offset: var(--spacing-2);
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* ═══════════════════════════════════════════════
@@ -284,24 +284,8 @@
   color: var(--color-label-normal);
 }
 
-/* ═══════════════════════════════════════════════
-   Reduced motion
-   ═══════════════════════════════════════════════ */
-@media (prefers-reduced-motion: reduce) {
-
-  .dds-checkbox__check,
-  .dds-checkbox__dash {
-    transition: none;
-  }
-
-  .dds-checkbox__icon {
-    transition: none;
-  }
-
-  .dds-checkbox__control {
-    transition: none;
-  }
-}
+/* prefers-reduced-motion은 src/tokens/motion.css의 글로벌 규칙이
+   --motion-duration-*를 0ms로 만들어 transition을 자동 instant 처리 */
 
 /* ── CheckboxGroup ── */
 .dds-checkbox-group {

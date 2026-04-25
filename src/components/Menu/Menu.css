@@ -16,14 +16,15 @@
   border: 1px solid rgba(253, 253, 255, 0.75);
   box-shadow: 0px 16px 60px rgba(0, 27, 55, 0.1);
 
-  /* closed state — transform-origin은 JS에서 placement 기반으로 설정 */
+  /* closed state — scale은 JS에서 transform: translate() scale()로 합성.
+     CSS 'scale' 개별 속성은 translate와의 합성 순서 때문에 translate 값이
+     스케일되면서 top-left가 이동하는 문제가 있음. transform에 직접 넣으면
+     오른쪽부터 적용돼서 top-left가 고정됨.
+     ⚠ base state는 transition 없음 — Floating UI가 positioning phase에서
+     transform을 업데이트할 때 애니메이션되면 '좌측에서 날아오는' 버그 발생.
+     transition은 --open / --closing 클래스에서만 정의한다. */
   opacity: 0;
   pointer-events: none;
-
-  /* close transition: fast + accelerate */
-  transition:
-    opacity var(--motion-duration-fast) var(--motion-easing-accelerate),
-    transform var(--motion-duration-fast) var(--motion-easing-accelerate);
 }
 
 /* ── Open state ── */
@@ -37,15 +38,15 @@
     transform var(--motion-duration-slow) var(--motion-easing-decelerate);
 }
 
-/* ── Closing state ── */
+/* ── Closing state ──
+   열림을 역재생. transform의 scale만 1→0.75로 줄고 translate(X,Y)는 유지 */
 .dds-menu__content--closing {
   opacity: 0;
   pointer-events: none;
 
-  /* 닫힘은 빠르게 */
   transition:
-    opacity var(--motion-duration-fast) var(--motion-easing-accelerate),
-    transform var(--motion-duration-fast) var(--motion-easing-accelerate);
+    opacity var(--motion-duration-expressive) var(--motion-easing-default),
+    transform var(--motion-duration-expressive) var(--motion-easing-default);
 }
 
 /* ================================================================
@@ -133,7 +134,7 @@
 
 /* ── Item focus-visible ── */
 .dds-menu__item:focus-visible {
-  outline: var(--border-medium) solid var(--color-primary-normal);
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: calc(-1 * var(--spacing-2));
 }
 
@@ -246,7 +247,7 @@
 
 /* ── CheckItem focus-visible ── */
 .dds-menu__check-item:focus-visible {
-  outline: var(--border-medium) solid var(--color-primary-normal);
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: calc(-1 * var(--spacing-2));
 }
 

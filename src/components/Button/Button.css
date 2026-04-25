@@ -110,9 +110,9 @@
   min-height: 56px;
   padding: var(--spacing-12) var(--spacing-24);
   border-radius: var(--radius-16);
-  /* body.sm.medium */
-  font-size: var(--font-body-sm-size);
-  line-height: var(--font-body-sm-height);
+  /* body.md.medium */
+  font-size: var(--font-body-md-size);
+  line-height: var(--font-body-md-height);
   font-weight: var(--font-weight-medium);
 }
 
@@ -122,8 +122,8 @@
   padding: var(--spacing-8) var(--spacing-16);
   border-radius: var(--radius-12);
   /* body.sm.medium */
-  font-size: var(--font-body-sm-size);
-  line-height: var(--font-body-sm-height);
+  font-size: var(--font-body-md-size);
+  line-height: var(--font-body-md-height);
   font-weight: var(--font-weight-medium);
 }
 
@@ -139,7 +139,7 @@
 }
 
 .dds-btn--small {
-  min-width: 64px;
+  min-width: 50px;
   min-height: 32px;
   padding: var(--spacing-2) var(--spacing-10);
   border-radius: var(--radius-8);
@@ -180,8 +180,8 @@
 
 /* ── Focus ── */
 .dds-btn:focus-visible {
-  outline: var(--border-medium) solid var(--color-primary-normal);
-  outline-offset: var(--spacing-2);
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* ── Loading ── */

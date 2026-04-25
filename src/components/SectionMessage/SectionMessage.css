@@ -1,0 +1,386 @@
+/* ── SectionMessage ── */
+.dds-section-msg {
+  position: relative;
+  display: flex;
+  /* 기본: title만 있는 경우 수직 중앙 정렬 */
+  align-items: center;
+  font-family: var(--font-family);
+  box-sizing: border-box;
+  width: 100%;
+  /* enter: 부드럽게 감속 */
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-default),
+    opacity var(--motion-duration-normal) var(--motion-easing-decelerate),
+    transform var(--motion-duration-normal) var(--motion-easing-decelerate);
+}
+
+/* ── Content column ── */
+.dds-section-msg__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ── Title ── */
+.dds-section-msg__title {
+  color: var(--color-label-strong);
+  font-weight: var(--font-weight-medium);
+  margin: 0;
+  /* 색상은 variant에서 덮어씀. size별 font-size/line-height는 아래에서 덮어씀 */
+}
+
+/* ── Description ── */
+.dds-section-msg__description {
+  color: var(--color-label-neutral);
+  font-weight: var(--font-weight-regular);
+  margin: 0;
+  margin-top: var(--spacing-2);
+}
+
+/* ── SVG default: fill 스타일 아이콘 — currentColor 상속 ── */
+.dds-section-msg__icon svg {
+  fill: currentColor;
+}
+
+/* ── Stacked 모드: description 또는 actions가 있을 때 ──
+   아이콘을 title 첫 줄의 line-box 중앙에 정렬.
+   이유: content block이 2행 이상이면 align-items:center로는 icon이 title에서 멀어진다. */
+.dds-section-msg--stacked {
+  align-items: flex-start;
+}
+
+.dds-section-msg--stacked .dds-section-msg__icon {
+  /* (line-height - icon-size) / 2 만큼 내려 title line-box 중앙과 icon 중앙을 정렬 */
+  margin-top: calc((var(--font-body-sm-height) - 20px) / 2);
+}
+
+.dds-section-msg--stacked.dds-section-msg--sm .dds-section-msg__icon {
+  margin-top: calc((var(--font-caption-md-height) - 16px) / 2);
+}
+
+/* ── Bottom actions ── */
+.dds-section-msg__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-12);
+}
+
+/* ── Trailing slot ── */
+.dds-section-msg__trailing {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: var(--spacing-12);
+}
+
+/* ── Icon ── */
+.dds-section-msg__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dds-section-msg__icon svg,
+.dds-section-msg__icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Close button ── */
+.dds-section-msg__close {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin-left: var(--spacing-8);
+  flex-shrink: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-label-neutral);
+  border-radius: var(--radius-6);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-default),
+    transform var(--motion-duration-expressive) var(--motion-easing-spring);
+}
+
+.dds-section-msg__close>svg {
+  width: 14px;
+  height: 14px;
+}
+
+.dds-section-msg__close::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: transparent;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-default);
+  border-radius: inherit;
+}
+
+.dds-section-msg__close:hover::after {
+  background-color: var(--color-interaction-hover);
+}
+
+.dds-section-msg__close:active::after {
+  background-color: var(--color-interaction-pressed);
+}
+
+.dds-section-msg__close:active {
+  transform: scale(var(--motion-scale-press-sm));
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-default),
+    transform var(--motion-duration-fast) var(--motion-easing-default);
+}
+
+.dds-section-msg__close:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ── Variants: weak-bg + icon·title은 palette-normal, description은 label.neutral로 유지 ── */
+.dds-section-msg--info {
+  background: var(--color-primary-weak-bg);
+}
+
+.dds-section-msg--info .dds-section-msg__icon {
+  color: var(--color-primary-normal);
+}
+
+.dds-section-msg--info .dds-section-msg__title {
+  color: var(--color-primary-normal);
+}
+
+.dds-section-msg--positive {
+  background: var(--color-success-weak-bg);
+}
+
+.dds-section-msg--positive .dds-section-msg__icon {
+  color: var(--color-success-normal);
+}
+
+.dds-section-msg--positive .dds-section-msg__title {
+  color: var(--color-success-normal);
+}
+
+.dds-section-msg--cautionary {
+  background: var(--color-warning-weak-bg);
+}
+
+.dds-section-msg--cautionary .dds-section-msg__icon {
+  color: var(--color-warning-normal);
+}
+
+.dds-section-msg--cautionary .dds-section-msg__title {
+  color: var(--color-warning-normal);
+}
+
+.dds-section-msg--negative {
+  background: var(--color-error-weak-bg);
+}
+
+.dds-section-msg--negative .dds-section-msg__icon {
+  color: var(--color-error-normal);
+}
+
+.dds-section-msg--negative .dds-section-msg__title {
+  color: var(--color-error-normal);
+}
+
+/* ── Variant: magic (AI/프리미엄 하이라이트 — accent-purple → primary 2색 그라디언트) ── */
+.dds-section-msg--magic {
+  background: linear-gradient(
+    135deg,
+    rgba(145, 40, 180, 0.10) 0%,
+    rgba(0, 144, 255, 0.10) 100%
+  );
+}
+
+.dds-section-msg--magic .dds-section-msg__icon {
+  color: var(--color-accent-purple);
+}
+
+.dds-section-msg--magic .dds-section-msg__title {
+  color: var(--color-accent-purple);
+}
+
+.dds-section-msg--magic .dds-section-msg__description {
+  color: var(--color-accent-purple-text);
+}
+
+/* ── Variant: custom (비-palette, 중립 톤) ── */
+.dds-section-msg--custom {
+  background: var(--color-fill-normal);
+}
+
+.dds-section-msg--custom .dds-section-msg__icon {
+  color: var(--color-label-neutral);
+}
+
+.dds-section-msg--custom .dds-section-msg__title {
+  color: var(--color-label-strong);
+}
+
+/* ── Sizes ── */
+.dds-section-msg--md {
+  min-height: 56px;
+  padding: var(--spacing-16) var(--spacing-16);
+  border-radius: var(--radius-12);
+  gap: var(--spacing-12);
+  /* body.sm.medium */
+  font-size: var(--font-body-sm-size);
+  line-height: var(--font-body-sm-height);
+  font-weight: var(--font-weight-medium);
+}
+
+.dds-section-msg--md .dds-section-msg__title {
+  font-size: var(--font-body-sm-size);
+  line-height: var(--font-body-sm-height);
+}
+
+.dds-section-msg--md .dds-section-msg__description {
+  font-size: var(--font-caption-md-size);
+  line-height: var(--font-caption-md-height);
+}
+
+.dds-section-msg--md .dds-section-msg__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.dds-section-msg--sm {
+  min-height: 44px;
+  padding: var(--spacing-10) var(--spacing-12);
+  border-radius: var(--radius-10);
+  gap: var(--spacing-8);
+  /* caption.md.medium */
+  font-size: var(--font-caption-md-size);
+  line-height: var(--font-caption-md-height);
+  font-weight: var(--font-weight-medium);
+}
+
+.dds-section-msg--sm .dds-section-msg__title {
+  font-size: var(--font-caption-md-size);
+  line-height: var(--font-caption-md-height);
+}
+
+.dds-section-msg--sm .dds-section-msg__description {
+  font-size: var(--font-sub-caption-md-size);
+  line-height: var(--font-sub-caption-md-height);
+}
+
+.dds-section-msg--sm .dds-section-msg__icon {
+  width: 16px;
+  height: 16px;
+}
+
+.dds-section-msg--sm .dds-section-msg__actions {
+  margin-top: var(--spacing-8);
+}
+
+.dds-section-msg--sm .dds-section-msg__close {
+  width: 20px;
+  height: 20px;
+  margin-left: var(--spacing-6);
+}
+
+.dds-section-msg--sm .dds-section-msg__close>svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ── Exit animation ──
+   3단계 순차 모션: fade/scale → height collapse → gap collapse
+   - 0~40%: opacity + scale로 내용을 부드럽게 사라지게 함 (사용자 주의 해제)
+   - 40~100%: max-height + padding + margin collapse로 영역이 줄어들고
+     이웃 sibling이 gap(flex-gap 포함)까지 흡수하며 자연스럽게 올라옴
+   - overflow: hidden은 closing 중에만 적용해 기본 상태의 focus ring을 방해하지 않음 */
+.dds-section-msg--closing {
+  pointer-events: none;
+  overflow: hidden;
+  animation: dds-section-msg-exit var(--motion-duration-expressive) var(--motion-easing-default) forwards;
+  /* flex-gap을 상쇄하기 위해 음수 margin-bottom으로 수렴 */
+  will-change: opacity, transform, max-height, margin;
+}
+
+@keyframes dds-section-msg-exit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    max-height: 500px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: var(--spacing-16);
+    padding-bottom: var(--spacing-16);
+  }
+  40% {
+    opacity: 0;
+    transform: scale(0.98);
+    max-height: 500px;
+    padding-top: var(--spacing-16);
+    padding-bottom: var(--spacing-16);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+    max-height: 0;
+    margin-top: calc(-1 * var(--spacing-12));
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+/* sm 사이즈는 padding이 다르므로 별도 keyframes */
+.dds-section-msg--sm.dds-section-msg--closing {
+  animation-name: dds-section-msg-exit-sm;
+}
+
+@keyframes dds-section-msg-exit-sm {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    max-height: 500px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: var(--spacing-10);
+    padding-bottom: var(--spacing-10);
+  }
+  40% {
+    opacity: 0;
+    transform: scale(0.98);
+    max-height: 500px;
+    padding-top: var(--spacing-10);
+    padding-bottom: var(--spacing-10);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+    max-height: 0;
+    margin-top: calc(-1 * var(--spacing-12));
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+/* ── Reduced motion ──
+   transition은 src/tokens/motion.css의 글로벌 규칙으로 자동 처리.
+   단 keyframe @animation은 별도 duration이 필요 → 여기서만 명시 */
+@media (prefers-reduced-motion: reduce) {
+
+  .dds-section-msg--closing {
+    animation-duration: 1ms !important;
+  }
+}

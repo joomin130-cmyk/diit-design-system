@@ -1,6 +1,6 @@
 import type { ReactNode, HTMLAttributes } from "react";
 import type { ComponentMeta } from "../meta.js";
-import "./Card.css";
+import { SectionHeader } from "../SectionHeader/SectionHeader.js";
 
 // ── Spec ──────────────────────────────────────────────────────
 export const meta = {
@@ -84,27 +84,19 @@ export const meta = {
     },
     header: {
       element: "div.dds-card__header",
-      display: "flex, align-items: center, justify-content: space-between",
-      gap: "spacing.8",
       marginBottom: "spacing.12",
       rationale:
-        "title + description을 좌측에, action을 우측에 배치. header slot 사용 시 이 구조를 대체",
+        "본문과의 간격만 책임지는 래퍼. 내부 레이아웃(title/description/action)은 SectionHeader(tier=label)에 위임",
     },
     title: {
-      element: "div.dds-card__title",
-      color: "label.normal",
-      rationale: "카드의 주제를 한 줄로 전달. titleSize로 타이포그래피 조절",
-      sizes: {
-        lg: { typography: "sub-body.lg.semibold", rationale: "대시보드 메인 카드 등 강조" },
-        md: { typography: "body.sm.semibold", rationale: "기본값" },
-        sm: { typography: "caption.md.semibold", rationale: "밀집 UI, 보조 카드" },
+      delegatedTo: "SectionHeader (tier='label')",
+      sizeMapping: {
+        "Card.titleSize=lg": "SectionHeader tier=label, size=lg → sub-body.lg.semibold (18px)",
+        "Card.titleSize=md": "SectionHeader tier=label, size=md → body.sm.semibold (15px, default)",
+        "Card.titleSize=sm": "SectionHeader tier=label, size=sm → caption.md.semibold (13px)",
       },
-    },
-    description: {
-      element: "div.dds-card__description",
-      typography: "caption.md.regular",
-      color: "label.neutral",
-      rationale: "title의 부연 설명. 없어도 됨",
+      rationale:
+        "Card.title/description/action은 내부적으로 SectionHeader(label tier)를 렌더링한다. 덕분에 카드 헤더 레이아웃·타이포·간격 규칙이 SectionHeader 한 곳에만 존재",
     },
   },
   accessibility: {
@@ -214,19 +206,20 @@ export function Card({
     .filter(Boolean)
     .join(" ");
 
-  const hasHeader = header || title || description || action;
-
-  const titleCls = `dds-card__title dds-card__title--${titleSize}`;
+  const hasBuiltInHeader = title || description || action;
 
   const headerNode = header ? (
     <div className="dds-card__header">{header}</div>
-  ) : hasHeader ? (
+  ) : hasBuiltInHeader && title ? (
     <div className="dds-card__header">
-      <div className="dds-card__header-text">
-        {title && <div className={titleCls}>{title}</div>}
-        {description && <div className="dds-card__description">{description}</div>}
-      </div>
-      {action && <div className="dds-card__action">{action}</div>}
+      <SectionHeader
+        tier="label"
+        size={titleSize}
+        as="h4"
+        title={title}
+        description={description}
+        trailing={action}
+      />
     </div>
   ) : null;
 

@@ -1,0 +1,16 @@
+import rawColorsJson from "../../../design-system/raw/colors.json";
+import semanticColorsJson from "../../../design-system/semantic/colors.json";
+import semanticTypographyJson from "../../../design-system/semantic/typography.json";
+import semanticSpacingJson from "../../../design-system/semantic/spacing.json";
+import semanticRadiusJson from "../../../design-system/semantic/radius.json";
+import semanticElevationJson from "../../../design-system/semantic/elevation.json";
+import semanticBorderJson from "../../../design-system/semantic/border.json";
+import constraintsJson from "../../../design-system/constraints/rules.json";
+export const RAW_COLORS = rawColorsJson;
+export const SEMANTIC_COLORS = semanticColorsJson;
+export const SEMANTIC_TYPOGRAPHY = semanticTypographyJson;
+export const SEMANTIC_SPACING = semanticSpacingJson;
+export const SEMANTIC_RADIUS = semanticRadiusJson;
+export const SEMANTIC_ELEVATION = semanticElevationJson;
+export const SEMANTIC_BORDER = semanticBorderJson;
+export const CONSTRAINTS = constraintsJson;

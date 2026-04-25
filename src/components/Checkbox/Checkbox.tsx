@@ -1,6 +1,5 @@
 import { type ReactNode, type InputHTMLAttributes, type HTMLAttributes, useState, useCallback, useRef, useEffect } from "react";
 import type { ComponentMeta } from "../meta.js";
-import "./Checkbox.css";
 
 // ── Spec ──────────────────────────────────────────────────────
 export const meta = {

@@ -10,7 +10,8 @@ import {
   SEMANTIC_BORDER,
   CONSTRAINTS,
 } from "./data/tokens";
-import { Button, IconButton, Input, InputClearable, InputPassword, Menu, Badge, BadgeGroup, Checkbox, Card, StatItem, SegmentedControl } from "@dds/components";
+import { Button, IconButton, Input, InputClearable, InputPassword, Menu, Badge, BadgeGroup, Checkbox, Card, StatItem, SegmentedControl, SectionHeader, SectionMessage, FilterButton, DatePicker } from "@dds/components";
+import type { DateRange, DatePickerValue } from "@dds/components";
 import { Pencil, Copy, Trash2, Ban, ChevronDown, Settings, ExternalLink } from "lucide-react";
 
 // --- Helpers ---
@@ -695,12 +696,14 @@ function StatItemPlayground() {
   const [showUnit, setShowUnit] = useState(true);
   const [showBadge, setShowBadge] = useState(true);
   const [showDescription, setShowDescription] = useState(true);
+  const [showAnimate, setShowAnimate] = useState(true);
 
   return (
     <div className="playground">
       <div className="playground__preview">
         <div style={{ width: "100%", maxWidth: 480 }}>
           <StatItem
+            key={showAnimate ? "animate" : "static"}
             size={size}
             label="재제작율"
             value="12.5"
@@ -708,6 +711,7 @@ function StatItemPlayground() {
             badge={showBadge ? <Badge variant="weak" color="success" size="small">안정</Badge> : undefined}
             badgePosition={badgePos}
             description={showDescription ? "전체 32건 중 4건" : undefined}
+            animate={showAnimate}
           />
         </div>
       </div>
@@ -736,6 +740,87 @@ function StatItemPlayground() {
           <Checkbox.Square size={18} label="Unit" checked={showUnit} onChange={setShowUnit} />
           <Checkbox.Square size={18} label="Badge" checked={showBadge} onChange={setShowBadge} />
           <Checkbox.Square size={18} label="Description" checked={showDescription} onChange={setShowDescription} />
+          <Checkbox.Square size={18} label="Animate" checked={showAnimate} onChange={setShowAnimate} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SectionHeaderPlayground() {
+  const [size, setSize] = useState<"lg" | "md" | "sm">("md");
+  const [headingLevel, setHeadingLevel] = useState<"h2" | "h3" | "h4">("h3");
+  const [showDescription, setShowDescription] = useState(true);
+  const [showTrailing, setShowTrailing] = useState(true);
+  const [trailingKind, setTrailingKind] = useState<"button" | "icon" | "link" | "segmented">("button");
+  const [segVal, setSegVal] = useState("week");
+
+  const trailingNode =
+    trailingKind === "button" ? (
+      <Button variant="weak-neutral" size="small">전체보기</Button>
+    ) : trailingKind === "icon" ? (
+      <IconButton variant="weak-neutral" size="small" icon={<Settings />} aria-label="설정" />
+    ) : trailingKind === "link" ? (
+      <Button variant="weak" color="primary" size="small" icon={<ExternalLink />} iconPosition="trailing">
+        바로가기
+      </Button>
+    ) : (
+      <SegmentedControl size="small" value={segVal} onChange={setSegVal}>
+        <SegmentedControl.Item value="day">일간</SegmentedControl.Item>
+        <SegmentedControl.Item value="week">주간</SegmentedControl.Item>
+        <SegmentedControl.Item value="month">월간</SegmentedControl.Item>
+      </SegmentedControl>
+    );
+
+  return (
+    <div className="playground">
+      <div className="playground__preview">
+        <div style={{ width: "100%", maxWidth: 520 }}>
+          <SectionHeader
+            size={size}
+            as={headingLevel}
+            title="이번 주 리포트"
+            description={showDescription ? "2026년 4월 5일 ~ 11일 집계 기준" : undefined}
+            trailing={showTrailing ? trailingNode : undefined}
+          />
+        </div>
+      </div>
+      <div className="playground__controls">
+        <PlaygroundRadio
+          label="Size"
+          value={size}
+          options={[
+            { label: "Large", value: "lg" },
+            { label: "Medium", value: "md" },
+            { label: "Small", value: "sm" },
+          ]}
+          onChange={(v) => setSize(v as any)}
+        />
+        <PlaygroundRadio
+          label="Heading Level"
+          value={headingLevel}
+          options={[
+            { label: "h2", value: "h2" },
+            { label: "h3", value: "h3" },
+            { label: "h4", value: "h4" },
+          ]}
+          onChange={(v) => setHeadingLevel(v as any)}
+        />
+        <PlaygroundRadio
+          label="Trailing"
+          value={trailingKind}
+          options={[
+            { label: "Button", value: "button" },
+            { label: "Icon", value: "icon" },
+            { label: "Link", value: "link" },
+            { label: "SegmentedControl", value: "segmented" },
+          ]}
+          onChange={(v) => setTrailingKind(v as any)}
+        />
+        <div className="pg-control">
+          <div className="pg-control__label">Options</div>
+          <Checkbox.Square size={18} label="Description" checked={showDescription} onChange={setShowDescription} />
+          <Checkbox.Square size={18} label="Trailing" checked={showTrailing} onChange={setShowTrailing} />
         </div>
       </div>
     </div>
@@ -1131,17 +1216,17 @@ function ComponentPreview({ compName }: { compName: string }) {
         <div className="preview-section">
           <div className="preview-section-title">Sizes</div>
           <div style={{ display: "flex", gap: 48 }}>
-            <StatItem size="lg" label="총 작업량" value="128" unit="건" description="이번 기간 완료 유닛 수" />
-            <StatItem size="md" label="총 작업량" value="128" unit="건" description="이번 기간 완료 유닛 수" />
-            <StatItem size="sm" label="총 작업량" value="128" unit="건" description="이번 기간 완료 유닛 수" />
+            <StatItem size="lg" label="총 작업량" value="128" unit="건" description="이번 기간 완료 유닛 수" animate />
+            <StatItem size="md" label="총 작업량" value="128" unit="건" description="이번 기간 완료 유닛 수" animate />
+            <StatItem size="sm" label="총 작업량" value="128" unit="건" description="이번 기간 완료 유닛 수" animate />
           </div>
         </div>
         <div className="preview-section">
           <div className="preview-section-title">With Badge</div>
           <div style={{ display: "flex", gap: 48 }}>
-            <StatItem size="lg" label="재제작율" value="0.0" unit="%" badge={<Badge variant="weak" color="neutral" size="small">안정</Badge>} description="0건" />
-            <StatItem size="lg" label="불량률" value="3.2" unit="%" badge={<Badge variant="weak" color="error" size="small">주의</Badge>} description="12건" />
-            <StatItem size="lg" label="완료율" value="98.5" unit="%" badge={<Badge variant="weak" color="success" size="small">양호</Badge>} description="394건" />
+            <StatItem size="lg" label="재제작율" value="0.0" unit="%" badge={<Badge variant="weak" color="neutral" size="small">안정</Badge>} description="0건" animate />
+            <StatItem size="lg" label="불량률" value="3.2" unit="%" badge={<Badge variant="weak" color="error" size="small">주의</Badge>} description="12건" animate />
+            <StatItem size="lg" label="완료율" value="98.5" unit="%" badge={<Badge variant="weak" color="success" size="small">양호</Badge>} description="394건" animate />
           </div>
         </div>
         <div className="preview-section">
@@ -1177,7 +1262,559 @@ function ComponentPreview({ compName }: { compName: string }) {
     return <SegmentedControlPreview />;
   }
 
+  if (id === "section-header") {
+    return <SectionHeaderPreview />;
+  }
+
+  if (id === "section-message") {
+    return <SectionMessagePreview />;
+  }
+
+  if (id === "filter-button") {
+    return (
+      <>
+        <FilterButtonPlayground />
+        <div style={{ marginTop: 24 }}>
+          <FilterButtonPreview />
+        </div>
+      </>
+    );
+  }
+
+  if (id === "date-picker") {
+    return <DatePickerPreview />;
+  }
+
   return null;
+}
+
+function DatePickerPreview() {
+  const today = new Date();
+  const thirtyDaysAgo = new Date(today);
+  thirtyDaysAgo.setDate(today.getDate() - 29);
+
+  const [rangeValue, setRangeValue] = useState<DatePickerValue>({
+    start: thirtyDaysAgo,
+    end: today,
+  });
+  const [singleValue, setSingleValue] = useState<DatePickerValue>(today);
+  const [smallRange, setSmallRange] = useState<DatePickerValue>(null);
+  const [largeRange, setLargeRange] = useState<DatePickerValue>(null);
+  const [customPresetRange, setCustomPresetRange] = useState<DatePickerValue>(null);
+
+  const sixMonthsAgo = new Date(today);
+  sixMonthsAgo.setMonth(today.getMonth() - 6);
+  const oneMonthAhead = new Date(today);
+  oneMonthAhead.setMonth(today.getMonth() + 1);
+
+  return (
+    <div className="preview-box">
+      <div className="preview-section">
+        <div className="preview-section-title">Range (기본 프리셋 7/14/30/90일)</div>
+        <div className="preview-row">
+          <DatePicker
+            mode="range"
+            value={rangeValue}
+            onChange={setRangeValue}
+            min={sixMonthsAgo}
+            max={today}
+          />
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">Single</div>
+        <div className="preview-row">
+          <DatePicker
+            mode="single"
+            value={singleValue}
+            onChange={setSingleValue}
+            min={sixMonthsAgo}
+            max={oneMonthAhead}
+          />
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">Custom presets</div>
+        <div className="preview-row">
+          <DatePicker
+            mode="range"
+            value={customPresetRange}
+            onChange={setCustomPresetRange}
+            presets={[
+              { label: "이번 주", days: 7 },
+              { label: "2주", days: 14 },
+              { label: "이번 달", days: 30 },
+              { label: "분기", days: 90 },
+              { label: "반년", days: 180 },
+            ]}
+            max={today}
+            placeholder="기간을 선택하세요"
+          />
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">Sizes</div>
+        <div className="preview-row" style={{ alignItems: "center" }}>
+          <DatePicker
+            mode="range"
+            size="small"
+            value={smallRange}
+            onChange={setSmallRange}
+            max={today}
+            placeholder="Small"
+          />
+          <DatePicker
+            mode="range"
+            size="medium"
+            value={rangeValue}
+            onChange={setRangeValue}
+            max={today}
+          />
+          <DatePicker
+            mode="range"
+            size="large"
+            value={largeRange}
+            onChange={setLargeRange}
+            max={today}
+            placeholder="Large"
+          />
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">Disabled</div>
+        <div className="preview-row">
+          <DatePicker mode="range" disabled value={{ start: thirtyDaysAgo, end: today }} />
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">No presets</div>
+        <div className="preview-row">
+          <DatePicker mode="range" presets={[]} max={today} />
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">Single month (months={1})</div>
+        <div className="preview-row">
+          <DatePicker
+            mode="range"
+            months={1}
+            presets={[]}
+            max={today}
+            placeholder="한 달 보기"
+          />
+          <DatePicker
+            mode="single"
+            months={1}
+            max={oneMonthAhead}
+            placeholder="단일 날짜"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FilterButtonPlayground() {
+  const [tone, setTone] = useState<"neutral" | "primary" | "warning" | "success" | "danger">("neutral");
+  const [size, setSize] = useState<"xsmall" | "small" | "medium" | "large">("medium");
+  const [state, setState] = useState<"default" | "open" | "disabled">("default");
+  const [showCaret, setShowCaret] = useState(true);
+  const [showCount, setShowCount] = useState(false);
+  const [label, setLabel] = useState("요청된 의뢰서");
+
+  return (
+    <div className="playground">
+      <div className="playground__preview">
+        <FilterButton
+          tone={tone}
+          size={size}
+          open={state === "open"}
+          disabled={state === "disabled"}
+          caret={showCaret}
+          count={showCount ? 289 : undefined}
+        >
+          {label}
+        </FilterButton>
+      </div>
+      <div className="playground__controls">
+        <PlaygroundRadio
+          label="Tone"
+          value={tone}
+          options={[
+            { label: "Neutral", value: "neutral" },
+            { label: "Primary", value: "primary" },
+            { label: "Warning", value: "warning" },
+            { label: "Success", value: "success" },
+            { label: "Danger", value: "danger" },
+          ]}
+          onChange={(v) => setTone(v as any)}
+        />
+        <PlaygroundRadio
+          label="Size"
+          value={size}
+          options={[
+            { label: "XSmall", value: "xsmall" },
+            { label: "Small", value: "small" },
+            { label: "Medium", value: "medium" },
+            { label: "Large", value: "large" },
+          ]}
+          onChange={(v) => setSize(v as any)}
+        />
+        <PlaygroundRadio
+          label="State"
+          value={state}
+          options={[
+            { label: "Default", value: "default" },
+            { label: "Open", value: "open" },
+            { label: "Disabled", value: "disabled" },
+          ]}
+          onChange={(v) => setState(v as any)}
+        />
+        <div className="pg-control">
+          <div className="pg-control__label">Label</div>
+          <input
+            type="text"
+            value={label}
+            onChange={(e) => setLabel(e.target.value)}
+            style={{
+              padding: "6px 10px",
+              border: "1px solid var(--color-line-solid)",
+              borderRadius: 8,
+              font: "inherit",
+              width: "100%",
+            }}
+          />
+        </div>
+        <div className="pg-control">
+          <div className="pg-control__label">Options</div>
+          <PlaygroundToggle label="Caret (∨)" checked={showCaret} onChange={setShowCaret} />
+          <PlaygroundToggle label="Count (289)" checked={showCount} onChange={setShowCount} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FilterButtonPreview() {
+  const [status, setStatus] = useState<"requested" | "inProgress" | "sent">("requested");
+  const [filter, setFilter] = useState<string | null>(null);
+  const statusLabel = { requested: "요청됨", inProgress: "작업중", sent: "발송됨" }[status];
+  const statusTone = { requested: "warning" as const, inProgress: "primary" as const, sent: "success" as const }[status];
+
+  return (
+    <div className="preview-box">
+      <div className="preview-section">
+        <div className="preview-section-title">Tones</div>
+        <div className="preview-row">
+          <FilterButton tone="neutral">요청된 의뢰서</FilterButton>
+          <FilterButton tone="primary">신규</FilterButton>
+          <FilterButton tone="warning">요청됨</FilterButton>
+          <FilterButton tone="success">발송됨</FilterButton>
+          <FilterButton tone="danger">반려됨</FilterButton>
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">With count</div>
+        <div className="preview-row">
+          <FilterButton tone="neutral" count={289}>요청된 의뢰서</FilterButton>
+          <FilterButton tone="primary" count={172}>신규</FilterButton>
+          <FilterButton tone="warning" count={30}>요청됨</FilterButton>
+          <FilterButton tone="success" count={86}>발송됨</FilterButton>
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">No caret (단순 토글)</div>
+        <div className="preview-row">
+          <FilterButton tone="neutral" caret={false}>미배정</FilterButton>
+          <FilterButton tone="neutral" caret={false} count={1}>미배정</FilterButton>
+          <FilterButton tone="primary" caret={false}>적용됨</FilterButton>
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">Sizes (높이 24 / 32 / 36 / 40)</div>
+        <div className="preview-row" style={{ alignItems: "center" }}>
+          <FilterButton size="xsmall">Filter button</FilterButton>
+          <FilterButton size="small">Filter button</FilterButton>
+          <FilterButton size="medium">Filter button</FilterButton>
+          <FilterButton size="large">Filter button</FilterButton>
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">States</div>
+        <div className="preview-row">
+          <FilterButton tone="neutral">Default</FilterButton>
+          <FilterButton tone="neutral" open>Open</FilterButton>
+          <FilterButton tone="primary">Primary</FilterButton>
+          <FilterButton tone="primary" open>Primary Open</FilterButton>
+          <FilterButton tone="neutral" disabled>Disabled</FilterButton>
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">Filter bar (Menu 연동)</div>
+        <div className="preview-row">
+          <Menu>
+            <Menu.Trigger>
+              <FilterButton tone={filter ? "primary" : "neutral"}>
+                {filter ?? "전체 작업자"}
+              </FilterButton>
+            </Menu.Trigger>
+            <Menu.Content placement="bottom-start">
+              <Menu.CheckItem checked={filter === null} onCheckedChange={() => setFilter(null)}>전체 작업자</Menu.CheckItem>
+              <Menu.CheckItem checked={filter === "김민수"} onCheckedChange={() => setFilter("김민수")}>김민수</Menu.CheckItem>
+              <Menu.CheckItem checked={filter === "이지은"} onCheckedChange={() => setFilter("이지은")}>이지은</Menu.CheckItem>
+              <Menu.CheckItem checked={filter === "박서준"} onCheckedChange={() => setFilter("박서준")}>박서준</Menu.CheckItem>
+            </Menu.Content>
+          </Menu>
+
+          <Menu>
+            <Menu.Trigger>
+              <FilterButton size="small" tone={statusTone}>{statusLabel}</FilterButton>
+            </Menu.Trigger>
+            <Menu.Content placement="bottom-start">
+              <Menu.CheckItem checked={status === "requested"} onCheckedChange={() => setStatus("requested")}>요청됨</Menu.CheckItem>
+              <Menu.CheckItem checked={status === "inProgress"} onCheckedChange={() => setStatus("inProgress")}>작업중</Menu.CheckItem>
+              <Menu.CheckItem checked={status === "sent"} onCheckedChange={() => setStatus("sent")}>발송됨</Menu.CheckItem>
+            </Menu.Content>
+          </Menu>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ClosableStack() {
+  const [items, setItems] = useState([
+    { id: 1, variant: "info" as const, title: "새로운 버전이 배포되었습니다", description: "성능 최적화와 버그 수정이 포함되어 있어요" },
+    { id: 2, variant: "positive" as const, title: "동기화가 완료되었습니다" },
+    { id: 3, variant: "cautionary" as const, title: "저장 공간이 부족합니다", description: "일부 파일을 삭제해 주세요" },
+  ]);
+  const reset = () => setItems([
+    { id: Date.now() + 1, variant: "info", title: "새로운 버전이 배포되었습니다", description: "성능 최적화와 버그 수정이 포함되어 있어요" },
+    { id: Date.now() + 2, variant: "positive", title: "동기화가 완료되었습니다" },
+    { id: Date.now() + 3, variant: "cautionary", title: "저장 공간이 부족합니다", description: "일부 파일을 삭제해 주세요" },
+  ]);
+  return (
+    <div style={{ width: "100%", maxWidth: 560 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        {items.map((it) => (
+          <SectionMessage
+            key={it.id}
+            variant={it.variant}
+            title={it.title}
+            description={it.description}
+            onClose={() => setItems((prev) => prev.filter((x) => x.id !== it.id))}
+          />
+        ))}
+      </div>
+      {items.length < 3 && (
+        <div style={{ marginTop: 12 }}>
+          <Button variant="weak-neutral" size="small" onClick={reset}>
+            다시 보기
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SectionMessagePreview() {
+  const [visible, setVisible] = useState(true);
+  return (
+    <div className="preview-box">
+      <div className="preview-section">
+        <div className="preview-section-title">Variants (기본 filled 아이콘)</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, width: "100%", maxWidth: 560 }}>
+          <SectionMessage
+            variant="info"
+            title="이번 주 금요일 오후 10시에 점검이 예정되어 있습니다"
+            description="점검 중에는 일부 기능이 일시적으로 중단됩니다"
+          />
+          <SectionMessage
+            variant="positive"
+            title="변경사항이 저장되었습니다"
+            description="모든 항목이 정상적으로 반영되었습니다"
+          />
+          <SectionMessage
+            variant="cautionary"
+            title="일부 항목이 누락되었습니다"
+            description="필수 입력란을 확인하고 다시 시도해주세요"
+          />
+          <SectionMessage
+            variant="negative"
+            title="요청을 처리하지 못했습니다"
+            description="네트워크 연결을 확인한 뒤 다시 시도해주세요"
+          />
+          <SectionMessage
+            variant="magic"
+            title="상세 분석 보기"
+          />
+          <SectionMessage
+            variant="custom"
+            title="새로운 베타 기능이 열렸어요"
+            description="설정 페이지에서 활성화할 수 있습니다"
+          />
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">Title only (수직 중앙 정렬)</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, width: "100%", maxWidth: 560 }}>
+          <SectionMessage variant="info" title="간결한 한 줄 안내입니다" />
+          <SectionMessage variant="positive" title="완료되었습니다" />
+          <SectionMessage variant="negative" title="저장에 실패했습니다" />
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">Long description (아이콘이 title 첫 줄에 고정)</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, width: "100%", maxWidth: 520 }}>
+          <SectionMessage
+            variant="cautionary"
+            title="저장하지 않은 변경사항이 있습니다"
+            description="이 페이지를 떠나면 최근 입력한 내용이 모두 사라집니다. 계속 편집하려면 취소를 누르고, 지금까지의 변경 내용을 유지하려면 저장하기를 눌러주세요. 한번 저장된 내용은 복구할 수 있습니다."
+          />
+          <SectionMessage
+            variant="negative"
+            title="요청을 처리하지 못했습니다"
+            description="네트워크 연결이 불안정해 서버와의 통신에 실패했습니다. 연결 상태를 확인한 뒤 다시 시도해주세요. 문제가 계속되면 고객센터로 문의해주세요."
+          />
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">Sizes</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, width: "100%", maxWidth: 560 }}>
+          <SectionMessage
+            size="md"
+            variant="info"
+            title="md (기본) — 페이지 영역 상단"
+            description="body.sm.medium title + caption.md.regular description"
+          />
+          <SectionMessage
+            size="sm"
+            variant="info"
+            title="sm — 카드·폼 내부 인라인"
+            description="caption.md.medium title"
+          />
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">With actions</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, width: "100%", maxWidth: 560 }}>
+          <SectionMessage
+            variant="cautionary"
+            title="저장하지 않은 변경사항이 있습니다"
+            description="페이지를 떠나기 전에 저장해주세요"
+            actions={
+              <>
+                <Button variant="weak" color="primary" size="small">저장하기</Button>
+                <Button variant="weak-neutral" size="small">나중에</Button>
+              </>
+            }
+          />
+          <SectionMessage
+            variant="info"
+            title="새로운 업데이트가 있습니다"
+            trailing={<Button variant="weak" color="primary" size="small">자세히 보기</Button>}
+          />
+        </div>
+      </div>
+
+      <div className="preview-section">
+        <div className="preview-section-title">Closable (닫을 때 부드러운 collapse 모션)</div>
+        <ClosableStack />
+        <div style={{ width: "100%", maxWidth: 560, marginTop: 12 }}>
+          {visible ? (
+            <SectionMessage
+              variant="positive"
+              title="프로필이 업데이트되었습니다"
+              description="닫기 버튼을 눌러 이 메시지를 숨길 수 있습니다"
+              onClose={() => setVisible(false)}
+            />
+          ) : (
+            <Button variant="weak-neutral" size="small" onClick={() => setVisible(true)}>
+              다시 보기
+            </Button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SectionHeaderPreview() {
+  return (
+    <>
+    <SectionHeaderPlayground />
+    <div className="preview-box" style={{ marginTop: 24 }}>
+      <div className="preview-section">
+        <div className="preview-section-title">Sizes</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 24, width: "100%", maxWidth: 560 }}>
+          <SectionHeader
+            size="lg"
+            title="대시보드"
+            description="오늘의 핵심 지표를 한눈에 확인하세요"
+            trailing={<Button variant="weak-neutral" size="small">전체보기</Button>}
+          />
+          <SectionHeader
+            size="md"
+            title="최근 주문"
+            description="지난 7일간의 주문 내역"
+            trailing={<Button variant="weak-neutral" size="small">더보기</Button>}
+          />
+          <SectionHeader
+            size="sm"
+            title="서브 섹션"
+            description="카드 내부의 하위 그룹"
+            trailing={<Button variant="weak-neutral" size="small">관리</Button>}
+          />
+        </div>
+      </div>
+      <div className="preview-section">
+        <div className="preview-section-title">Title only</div>
+        <div style={{ width: "100%", maxWidth: 560 }}>
+          <SectionHeader title="공지사항" />
+        </div>
+      </div>
+      <div className="preview-section">
+        <div className="preview-section-title">Title + trailing</div>
+        <div style={{ width: "100%", maxWidth: 560 }}>
+          <SectionHeader
+            title="알림 설정"
+            trailing={<Button variant="weak-neutral" size="small">편집</Button>}
+          />
+        </div>
+      </div>
+      <div className="preview-section">
+        <div className="preview-section-title">Inside Card</div>
+        <div style={{ width: "100%", maxWidth: 560 }}>
+          <Card>
+            <SectionHeader
+              title="이번 달 리포트"
+              description="2026년 4월 기준"
+              trailing={<Button variant="weak-neutral" size="small">다운로드</Button>}
+            />
+            <div style={{ marginTop: 16, color: "var(--color-label-neutral)", fontSize: 15 }}>
+              카드 본문 영역
+            </div>
+          </Card>
+        </div>
+      </div>
+    </div>
+    </>
+  );
 }
 
 function CheckboxPreview() {

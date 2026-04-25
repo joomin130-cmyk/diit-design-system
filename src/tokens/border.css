@@ -5,4 +5,10 @@
   --border-medium: 1.5px;
   --border-thick: 2px;
   --border-heavy: 4px;
+
+  /* ── Focus ring (semantic aliases) ── */
+  /* 모든 인터랙티브 컴포넌트의 :focus-visible 스타일은 이 3개 변수를 쓴다 */
+  --focus-ring-color: var(--color-primary-normal);
+  --focus-ring-width: var(--border-medium);
+  --focus-ring-offset: var(--spacing-2);
 }

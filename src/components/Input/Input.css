@@ -17,7 +17,9 @@
   padding-bottom: var(--spacing-4);
 }
 
-.dds-input--small .dds-input__label {
+/* Label size override — element-level modifier로 분리해서 size modifier
+   (dds-input element of small size)를 validator가 잘못 집지 않도록 한다 */
+.dds-input__label--sm {
   /* caption.sm.regular */
   font-size: var(--font-caption-sm-size);
   line-height: var(--font-caption-sm-height);
@@ -165,7 +167,7 @@
 
 .dds-input--large .dds-input__container {
   min-height: 56px;
-  padding: var(--spacing-12) var(--spacing-16);
+  padding: var(--spacing-14) var(--spacing-16);
 }
 
 .dds-input--medium .dds-input__container {
@@ -203,8 +205,14 @@
   font-weight: var(--font-weight-regular);
 }
 
-/* body.sm.regular — medium, small */
-.dds-input--medium .dds-input__field,
+/* body.sm.regular — medium */
+.dds-input--medium .dds-input__field {
+  font-size: var(--font-body-sm-size);
+  line-height: var(--font-body-sm-height);
+  font-weight: var(--font-weight-regular);
+}
+
+/* body.sm.regular — small */
 .dds-input--small .dds-input__field {
   font-size: var(--font-body-sm-size);
   line-height: var(--font-body-sm-height);

@@ -15,13 +15,13 @@
   --color-error-weak-bg-hover: rgba(255, 71, 75, 0.12);
   --color-error-weak-bg-pressed: rgba(255, 71, 75, 0.16);
   --color-error-weak-text: #FF474B;
-  --color-success-normal: #039669;
-  --color-success-hover: #039065;
-  --color-success-pressed: #038a61;
-  --color-success-weak-bg: rgba(3, 150, 105, 0.08);
-  --color-success-weak-bg-hover: rgba(3, 150, 105, 0.12);
-  --color-success-weak-bg-pressed: rgba(3, 150, 105, 0.16);
-  --color-success-weak-text: #039669;
+  --color-success-normal: #03B26C;
+  --color-success-hover: #03ab68;
+  --color-success-pressed: #03a463;
+  --color-success-weak-bg: rgba(3, 178, 108, 0.08);
+  --color-success-weak-bg-hover: rgba(3, 178, 108, 0.12);
+  --color-success-weak-bg-pressed: rgba(3, 178, 108, 0.16);
+  --color-success-weak-text: #03B26C;
   --color-warning-normal: #FFAA00;
   --color-warning-hover: #f5a300;
   --color-warning-pressed: #eb9c00;
@@ -68,7 +68,7 @@
 
   /* ── status ── */
   --color-status-error-bg: #FFF1F0;
-  --color-status-success-bg: #E7F8F0;
+  --color-status-success-bg: #AEEFD5;
   --color-status-warning-bg: #FEF3D0;
   --color-status-info-bg: #F0F8FF;
 
@@ -78,10 +78,10 @@
 
   /* ── accent ── */
   --color-accent-orange: #F57800;
-  --color-accent-purple: #7C60D7;
+  --color-accent-purple: #9128B4;
   --color-accent-purple-bg: #F9F0FB;
   --color-accent-purple-text: #9C3EBB;
-  --color-accent-teal: #19A4A1;
+  --color-accent-teal: #109595;
 
   /* ── inverse ── */
   --color-inverse-label: #FCFCFD;

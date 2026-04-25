@@ -1,0 +1,110 @@
+/* ── SectionHeader ── */
+.dds-section-header {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family);
+  /* padding은 컨테이너(Card 등)가 담당. 여기서는 지정하지 않음 */
+}
+
+/* ── Title row (title + trailing) ── */
+.dds-section-header__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--section-header-row-min-height);
+  gap: var(--spacing-12);
+}
+
+/* ── Title ── */
+.dds-section-header__title {
+  color: var(--color-label-normal);
+  font-size: var(--section-header-title-size);
+  line-height: var(--section-header-title-height);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+  /* 줄바꿈 없이 trailing과 같은 줄 유지. description이 아래에서 보완 */
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* ── Trailing slot ── */
+.dds-section-header__trailing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex: 0 0 auto;
+}
+
+/* ── Description ── */
+.dds-section-header__description {
+  color: var(--color-label-neutral);
+  font-size: var(--section-header-desc-size);
+  line-height: var(--section-header-desc-height);
+  font-weight: var(--font-weight-regular);
+  margin: 0;
+  margin-top: var(--section-header-content-gap);
+}
+
+/* ── Heading tier ── */
+
+/* heading.lg: heading.md (22px) */
+.dds-section-header--heading.dds-section-header--lg {
+  --section-header-row-min-height: 32px;
+  --section-header-title-size: var(--font-heading-md-size);
+  --section-header-title-height: var(--font-heading-md-height);
+  --section-header-desc-size: var(--font-body-sm-size);
+  --section-header-desc-height: var(--font-body-sm-height);
+  --section-header-content-gap: var(--spacing-2);
+}
+
+/* heading.md: heading.sm (20px) — default */
+.dds-section-header--heading.dds-section-header--md {
+  --section-header-row-min-height: 28px;
+  --section-header-title-size: var(--font-heading-sm-size);
+  --section-header-title-height: var(--font-heading-sm-height);
+  --section-header-desc-size: var(--font-body-sm-size);
+  --section-header-desc-height: var(--font-body-sm-height);
+  --section-header-content-gap: var(--spacing-2);
+}
+
+/* heading.sm: body.md (17px) */
+.dds-section-header--heading.dds-section-header--sm {
+  --section-header-row-min-height: 24px;
+  --section-header-title-size: var(--font-body-md-size);
+  --section-header-title-height: var(--font-body-md-height);
+  --section-header-desc-size: var(--font-caption-md-size);
+  --section-header-desc-height: var(--font-caption-md-height);
+  --section-header-content-gap: var(--spacing-0);
+}
+
+/* ── Label tier (Card 내부 헤더용 — body급 타이포) ── */
+
+/* label.lg: sub-body.lg (18px) — Card.titleSize=lg */
+.dds-section-header--label.dds-section-header--lg {
+  --section-header-row-min-height: 26px;
+  --section-header-title-size: var(--font-sub-body-lg-size);
+  --section-header-title-height: var(--font-sub-body-lg-height);
+  --section-header-desc-size: var(--font-caption-md-size);
+  --section-header-desc-height: var(--font-caption-md-height);
+  --section-header-content-gap: var(--spacing-2);
+}
+
+/* label.md: body.sm (15px) — Card.titleSize=md (default) */
+.dds-section-header--label.dds-section-header--md {
+  --section-header-row-min-height: 22px;
+  --section-header-title-size: var(--font-body-sm-size);
+  --section-header-title-height: var(--font-body-sm-height);
+  --section-header-desc-size: var(--font-caption-md-size);
+  --section-header-desc-height: var(--font-caption-md-height);
+  --section-header-content-gap: var(--spacing-2);
+}
+
+/* label.sm: caption.md (13px) — Card.titleSize=sm */
+.dds-section-header--label.dds-section-header--sm {
+  --section-header-row-min-height: 18px;
+  --section-header-title-size: var(--font-caption-md-size);
+  --section-header-title-height: var(--font-caption-md-height);
+  --section-header-desc-size: var(--font-sub-caption-md-size);
+  --section-header-desc-height: var(--font-sub-caption-md-height);
+  --section-header-content-gap: var(--spacing-0);
+}

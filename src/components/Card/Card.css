@@ -60,62 +60,14 @@
   padding: 0;
 }
 
-/* ── Header ── */
+/* ── Header wrapper ──
+ * title/description/action path는 SectionHeader(tier=label)에 위임한다.
+ * 이 래퍼는 본문과의 간격(margin-bottom)만 책임진다.
+ */
 .dds-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-8);
   margin-bottom: var(--spacing-12);
 }
 
 .dds-card__header:last-child {
   margin-bottom: 0;
-}
-
-.dds-card__header-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-2);
-  min-width: 0;
-}
-
-.dds-card__title {
-  font-family: var(--font-family);
-  color: var(--color-label-normal);
-}
-
-/* ── Title sizes ── */
-.dds-card__title--lg {
-  /* sub-body.lg.semibold */
-  font-size: var(--font-sub-body-lg-size);
-  line-height: var(--font-sub-body-lg-height);
-  font-weight: var(--font-weight-semibold);
-}
-
-.dds-card__title--md {
-  /* body.sm.semibold */
-  font-size: var(--font-body-sm-size);
-  line-height: var(--font-body-sm-height);
-  font-weight: var(--font-weight-semibold);
-}
-
-.dds-card__title--sm {
-  /* caption.md.semibold */
-  font-size: var(--font-caption-md-size);
-  line-height: var(--font-caption-md-height);
-  font-weight: var(--font-weight-semibold);
-}
-
-.dds-card__description {
-  /* caption.md.regular */
-  font-family: var(--font-family);
-  font-size: var(--font-caption-md-size);
-  line-height: var(--font-caption-md-height);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-label-neutral);
-}
-
-.dds-card__action {
-  flex-shrink: 0;
 }

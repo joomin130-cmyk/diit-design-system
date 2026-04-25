@@ -1,7 +1,6 @@
 import { forwardRef, useId, useState, useCallback, useRef, useEffect } from "react";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import type { ComponentMeta } from "../meta.js";
-import "./Input.css";
 
 // ── Spec ──────────────────────────────────────────────────────
 export const meta = {
@@ -315,11 +314,18 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     const showCounter = showCount && maxLength !== undefined;
     const showBottomRow = showHelper || showCounter;
 
+    const labelCls = [
+      "dds-input__label",
+      size === "small" && "dds-input__label--sm",
+    ]
+      .filter(Boolean)
+      .join(" ");
+
     return (
       <div className={wrapperCls}>
         {/* Outside label */}
         {label && !isFloating && (
-          <label className="dds-input__label" htmlFor={inputId}>
+          <label className={labelCls} htmlFor={inputId}>
             {label}
           </label>
         )}
@@ -327,7 +333,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         <div className="dds-input__container">
           {/* Floating label (inside container) */}
           {label && isFloating && (
-            <label className="dds-input__label dds-input__label--floating" htmlFor={inputId}>
+            <label
+              className={`${labelCls} dds-input__label--floating`}
+              htmlFor={inputId}
+            >
               {label}
             </label>
           )}

@@ -5,26 +5,28 @@
   align-items: center;
   background: var(--color-fill-normal);
   font-family: var(--font-family);
+  /* spring overshoot clipping — indicator가 경계 밖으로 튀지 않도록 */
+  overflow: hidden;
 }
 
 /* ── Sizes ── */
 .dds-sc--small {
-  height: 40px;
+  height: 36px;
+  padding: var(--spacing-4);
+  border-radius: var(--radius-10);
+  /* sub-body.sm.medium */
+  font-size: var(--font-sub-body-sm-size);
+  line-height: var(--font-sub-body-sm-height);
+  font-weight: var(--font-weight-medium);
+}
+
+.dds-sc--large {
+  height: 44px;
   padding: var(--spacing-4);
   border-radius: var(--radius-10);
   /* body.sm.medium */
   font-size: var(--font-body-sm-size);
   line-height: var(--font-body-sm-height);
-  font-weight: var(--font-weight-medium);
-}
-
-.dds-sc--large {
-  height: 48px;
-  padding: var(--spacing-4);
-  border-radius: var(--radius-10);
-  /* body.md.medium */
-  font-size: var(--font-body-md-size);
-  line-height: var(--font-body-md-height);
   font-weight: var(--font-weight-medium);
 }
 
@@ -64,9 +66,9 @@
   background: var(--color-background-elevated);
   box-shadow: var(--elevation-low);
   pointer-events: none;
-  /* spring easing for slide */
-  transition: transform var(--motion-duration-normal) var(--motion-easing-spring),
-    width var(--motion-duration-normal) var(--motion-easing-spring);
+  /* decelerate easing for slide — smooth landing, no overshoot */
+  transition: transform var(--motion-duration-slow) var(--motion-easing-decelerate),
+    width var(--motion-duration-slow) var(--motion-easing-decelerate);
   will-change: transform, width;
 }
 
@@ -97,10 +99,10 @@
   color: var(--color-label-assistive);
   overflow: hidden;
   flex-shrink: 0;
-  /* release: spring overshoot */
+  /* release: smooth decelerate */
   transition:
-    color var(--motion-duration-fast) var(--motion-easing-default),
-    transform var(--motion-duration-expressive) var(--motion-easing-spring);
+    color var(--motion-duration-normal) var(--motion-easing-default),
+    transform var(--motion-duration-slow) var(--motion-easing-decelerate);
   will-change: transform;
   transform: translateZ(0);
 }
@@ -169,7 +171,7 @@
 
 /* ── Focus ── */
 .dds-sc__item:focus-visible {
-  outline: var(--border-medium) solid var(--color-primary-normal);
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: calc(-1 * var(--spacing-2));
 }
 
@@ -217,13 +219,5 @@
   color: var(--color-label-normal);
 }
 
-/* ── prefers-reduced-motion ── */
-@media (prefers-reduced-motion: reduce) {
-  .dds-sc__indicator {
-    transition: none;
-  }
-
-  .dds-sc__item {
-    transition: none;
-  }
-}
+/* prefers-reduced-motion은 src/tokens/motion.css의 글로벌 규칙이
+   --motion-duration-*를 0ms로 만들어 transition을 자동 instant 처리 */

@@ -186,6 +186,12 @@ const borderLines = ["/* Auto-generated. Do not edit. */", ":root {"];
 for (const token of border.tokens) {
   borderLines.push(`  --border-${tokenName(token.name).replace("border-", "")}: ${token.value.width}px;`);
 }
+borderLines.push("");
+borderLines.push("  /* ── Focus ring (semantic aliases) ── */");
+borderLines.push("  /* 모든 인터랙티브 컴포넌트의 :focus-visible 스타일은 이 3개 변수를 쓴다 */");
+borderLines.push("  --focus-ring-color: var(--color-primary-normal);");
+borderLines.push("  --focus-ring-width: var(--border-medium);");
+borderLines.push("  --focus-ring-offset: var(--spacing-2);");
 borderLines.push("}");
 writeFileSync(resolve(TOKENS_DIR, "border.css"), borderLines.join("\n") + "\n");
 

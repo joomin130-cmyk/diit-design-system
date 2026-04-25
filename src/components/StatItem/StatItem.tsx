@@ -1,6 +1,5 @@
-import type { ReactNode, HTMLAttributes } from "react";
+import { type ReactNode, type HTMLAttributes, useState, useEffect } from "react";
 import type { ComponentMeta } from "../meta.js";
-import "./StatItem.css";
 
 // ── Spec ──────────────────────────────────────────────────────
 export const meta = {
@@ -8,7 +7,7 @@ export const meta = {
   description:
     "단일 KPI/지표를 표시하는 정적 컴포넌트. label(지표명) + value(값) + unit(단위) + badge(상태) + description(부연) 구조",
   intent:
-    "대시보드에서 핵심 수치를 빠르게 인지할 수 있게 한다. 값의 크기와 위계를 타이포그래피로 전달한다",
+    "대시보드에서 핵심 수치를 빠르게 인지할 수 있게 한다. 값의 크기와 위계를 타이포그래피로 전달하고, 카운팅 모션으로 값의 변화에 주의를 끈다",
   axes: {
     size: {
       description: "타이포그래피와 간격 조절. 사용 맥락에 따라 값의 시각적 무게를 결정한다",
@@ -75,7 +74,7 @@ export const meta = {
     },
     valueRow: {
       element: "div.dds-stat__value-row",
-      display: "inline-flex, align-items: baseline, gap: spacing.4",
+      display: "inline-flex, align-items: baseline, gap: spacing.0",
       rationale: "value + unit + badge를 baseline 정렬로 같은 줄에 배치",
     },
     value: {
@@ -95,9 +94,33 @@ export const meta = {
       rationale: "하단 부연 텍스트",
     },
   },
+  motion: {
+    rolling: {
+      duration: "1200ms (기본값, animateDuration prop으로 커스텀)",
+      easing: "decelerate — cubic-bezier(0, 0, 0.2, 1). 처음 빠르게 올라가다가 끝에서 천천히 안착",
+      stagger: "우측 자릿수부터 80ms 간격으로 시작. 오른쪽→왼쪽 캐스케이드",
+      rationale: "각 자릿수가 0에서 목표까지 위→아래로 굴러 내려오는 오도미터 모션. 시선을 끌면서도 부드럽게 안착",
+      reducedMotion: "prefers-reduced-motion: reduce 시 즉시 목표값 표시, transition 제거",
+    },
+  },
   accessibility: {
     role: "기본 div. 의미적으로 dl/dt/dd가 적절할 수 있으나, 사용처에서 결정",
     keyboard: "비인터랙티브. 포커스 불필요",
+    reducedMotion: "prefers-reduced-motion 존중. 모션 비활성화 시 즉시 최종값 표시",
+  },
+  customProperties: {
+    "--stat-label-size": {
+      description: "label font-size 오버라이드",
+      default: "size별 자동 (lg: body.sm, md: caption.md, sm: caption.sm)",
+    },
+    "--stat-label-height": {
+      description: "label line-height 오버라이드",
+      default: "size별 자동",
+    },
+    "--stat-label-weight": {
+      description: "label font-weight 오버라이드",
+      default: "regular",
+    },
   },
   constraints: [
     {
@@ -107,6 +130,10 @@ export const meta = {
     {
       rule: "Card 안에서 가로 나열 시 flex: 1로 균등 분배. StatItem 자체는 width를 결정하지 않음",
       rationale: "너비는 컨테이너(Card)가 결정. StatItem은 콘텐츠에 집중",
+    },
+    {
+      rule: "label 오버라이드 시 value보다 큰 타이포그래피를 사용하지 않는다",
+      rationale: "label > value가 되면 시각적 위계가 역전되어 intent가 무너진다",
     },
   ],
   usage: [
@@ -146,6 +173,72 @@ export interface StatItemProps extends HTMLAttributes<HTMLDivElement> {
   description?: ReactNode;
   /** 타이포그래피/간격 크기 */
   size?: StatItemSize;
+  /** 롤링 숫자 모션 활성화. value가 숫자(문자열)일 때만 동작 */
+  animate?: boolean;
+  /** 롤링 모션 지속 시간(ms). 기본 1200ms */
+  animateDuration?: number;
+}
+
+/* ── Rolling digit (odometer) ── */
+
+function RollingDigit({
+  target,
+  duration,
+  delay,
+}: {
+  target: number;
+  duration: number;
+  delay: number;
+}) {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) {
+      setCurrent(target);
+      return;
+    }
+    const raf = requestAnimationFrame(() => setCurrent(target));
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+
+  return (
+    <span className="dds-stat__rolling-digit">
+      <span className="dds-stat__rolling-spacer" aria-hidden="true">0</span>
+      <span
+        className="dds-stat__rolling-strip"
+        style={{
+          transform: `translateY(${-current * 10}%)`,
+          transition: `transform ${duration}ms cubic-bezier(0, 0, 0.2, 1) ${delay}ms`,
+        }}
+      >
+        {Array.from({ length: 10 }, (_, n) => (
+          <span key={n} className="dds-stat__rolling-num">{n}</span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+function AnimatedValue({ value, duration }: { value: string; duration: number }) {
+  const chars = value.split("");
+  const digitCount = chars.filter((c) => !isNaN(parseInt(c))).length;
+  let digitIndex = 0;
+
+  return (
+    <>
+      {chars.map((char, i) => {
+        const digit = parseInt(char);
+        if (isNaN(digit)) {
+          return <span key={`s-${i}`}>{char}</span>;
+        }
+        const idx = digitIndex++;
+        // 우측 자릿수부터 시작하는 캐스케이드 딜레이
+        const delay = (digitCount - 1 - idx) * 80;
+        return <RollingDigit key={`d-${i}`} target={digit} duration={duration} delay={delay} />;
+      })}
+    </>
+  );
 }
 
 export function StatItem({
@@ -156,9 +249,16 @@ export function StatItem({
   badgePosition = "inline",
   description,
   size = "md",
+  animate = false,
+  animateDuration = 1200,
   className = "",
   ...rest
 }: StatItemProps) {
+  const canAnimate = animate && typeof value === "string" && /\d/.test(value);
+  const displayValue = canAnimate
+    ? <AnimatedValue value={value as string} duration={animateDuration} />
+    : value;
+
   const cls = [
     "dds-stat",
     `dds-stat--${size}`,
@@ -172,7 +272,7 @@ export function StatItem({
     <div className={cls} {...rest}>
       <div className="dds-stat__label">{label}</div>
       <div className="dds-stat__value-row">
-        <span className="dds-stat__value">{value}</span>
+        <span className="dds-stat__value">{displayValue}</span>
         {unit && <span className="dds-stat__unit">{unit}</span>}
         {badge && <span className="dds-stat__badge">{badge}</span>}
       </div>

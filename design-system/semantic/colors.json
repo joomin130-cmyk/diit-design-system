@@ -27,10 +27,10 @@
         "palette_source": "red-8 / red-10"
       },
       "success": {
-        "base": "#039669",
-        "heavy": "#026E4D",
+        "base": "#03B26C",
+        "heavy": "#027648",
         "rationale": "성공 상태 표시",
-        "palette_source": "green-9 / green-11"
+        "palette_source": "green-7 / green-11"
       },
       "warning": {
         "base": "#FFAA00",
@@ -275,7 +275,7 @@
       },
       {
         "name": "status.success.bg",
-        "value": { "base": "#E7F8F0", "opacity": 1 },
+        "value": { "base": "#AEEFD5", "opacity": 1 },
         "role": "status.success.bg",
         "rationale": "성공 배경",
         "constraints": { "usage": "성공 배너/토스트 배경" },
@@ -331,7 +331,7 @@
       },
       {
         "name": "accent.purple",
-        "value": { "base": "#7C60D7", "opacity": 1 },
+        "value": { "base": "#9128B4", "opacity": 1 },
         "role": "accent.purple",
         "rationale": "퍼플 강조. 프리미엄, 특별 기능 표시",
         "constraints": {
@@ -361,7 +361,7 @@
       },
       {
         "name": "accent.teal",
-        "value": { "base": "#19A4A1", "opacity": 1 },
+        "value": { "base": "#109595", "opacity": 1 },
         "role": "accent.teal",
         "rationale": "틸 강조. 카테고리 구분, 보조 정보 그룹핑",
         "constraints": { "usage": "보조 강조 색상" },

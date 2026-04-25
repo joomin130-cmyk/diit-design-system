@@ -166,6 +166,104 @@ src?: string;
 
 **적용 컴포넌트:** Button, IconButton (이후 variant 축이 있는 인터랙티브 컴포넌트에 적용 검토)
 
+### Floating panel (드롭다운·팝오버·시트)
+
+Floating UI 기반으로 떠있는 패널을 만들 때의 **필수** 패턴. Menu, DatePicker가 레퍼런스.
+
+**1. 공용 훅 사용**
+```tsx
+import { usePanelTransition } from "../_shared/usePanelTransition.js";
+
+const floating = useFloating({ open, ... });
+const { visible, open: mounted, closing } = usePanelTransition({
+  open,
+  isPositioned: floating.isPositioned,
+});
+```
+- `isPositioned` 게이팅으로 첫 open도 두 번째 open과 동일하게 자연스럽게 열림 (위치가 확정된 뒤에만 `--open` 클래스 플립)
+- `visible=false`면 DOM 렌더 X, `visible=true && !mounted`면 닫힘 상태로 렌더, `mounted=true`면 열림, `closing=true`면 퇴장 중
+
+**2. Scale은 반드시 `transform`에 조립 (CSS `scale` 개별 속성 금지)**
+```tsx
+// ❌ 금지 — translate와 scale이 합성되며 translate 값이 스케일되어 top-left가 이동
+style={{ ...floating.floatingStyles, scale: mounted ? 1 : 0.75 }}
+
+// ✅ JS에서 transform에 직접 조립
+const scaleVal = closing ? 0.75 : mounted ? 1 : 0.75;
+const baseTransform = floating.floatingStyles.transform || "";
+style={{
+  ...floating.floatingStyles,
+  transform: `${baseTransform} scale(${scaleVal})`,
+  transformOrigin: "top left", // placement에 따라 매핑 (아래 표)
+}}
+```
+`transform: translate() scale()`은 오른쪽부터 적용되어 로컬 (0,0)이 항상 translate 목적지에 매핑 → top-left 고정.
+
+**3. CSS base 클래스에 `transition: transform` 금지**
+- Floating UI가 positioning phase에서 `transform`을 업데이트할 때 transition이 걸려있으면 그 변화가 애니메이션되어 "좌측 상단에서 날아오는" 버그 발생
+- `transition`은 **반드시** `--open` / `--closing` 클래스에서만 선언
+```css
+/* ✅ */
+.dds-xxx__panel {
+  opacity: 0;
+  pointer-events: none;
+  /* transition 없음 */
+}
+.dds-xxx__panel--open {
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    opacity var(--motion-duration-slow) var(--motion-easing-decelerate),
+    transform var(--motion-duration-slow) var(--motion-easing-decelerate);
+}
+.dds-xxx__panel--closing {
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-duration-expressive) var(--motion-easing-default),
+    transform var(--motion-duration-expressive) var(--motion-easing-default);
+}
+```
+
+**4. transform-origin 표준 매핑 (placement별 "트리거 인접 corner")**
+
+| Floating UI placement | transform-origin |
+|---|---|
+| `bottom-start` | `top left` |
+| `bottom` | `top center` |
+| `bottom-end` | `top right` |
+| `top-start` | `bottom left` |
+| `top` | `bottom center` |
+| `top-end` | `bottom right` |
+| `left-*` | `right ...` |
+| `right-*` | `left ...` |
+
+Menu는 `transformOriginMap`에 이 매핑이 있음. DatePicker는 `bottom-start` 고정이라 `top left`만.
+
+**5. Close duration은 훅 인자와 CSS가 일치**
+- 기본 240ms (`duration.expressive` + `easing.default`). 훅은 `closeDurationMs` prop으로 조정 가능
+- CSS의 `--closing` transition duration과 반드시 같게
+
+**레퍼런스 구현:** `src/components/Menu/Menu.tsx` + `src/components/DatePicker/DatePicker.tsx`
+
+---
+
+## 공용 유틸리티 (`src/components/_shared/`)
+
+`_shared/` 디렉토리에는 2개 이상 컴포넌트에서 반복되는 패턴을 올린다. 1개 컴포넌트만 쓰는 로직은 로컬 유지.
+
+| 파일 | 용도 |
+|---|---|
+| `usePanelTransition.ts` | Floating UI 기반 패널 open/close 상태 머신 (Menu, DatePicker) |
+| `useMediaQuery.ts` | CSS media query 반응 훅 (SSR 호환) |
+| `cx.ts` | 조건부 className 조립 헬퍼. `cx("a", cond && "b", className)` |
+
+새 유틸을 추가할 때:
+1. 2+ 컴포넌트에서 실제 반복되는지 확인
+2. `_shared/`에 파일 생성 + JSDoc으로 사용법·계약 명시
+3. 기존 컴포넌트를 한 곳이라도 마이그레이션해 동작 검증
+4. 이 표에 한 줄 추가
+
 ---
 
 ## CSS 작성 규칙
@@ -176,6 +274,10 @@ src?: string;
 4. **비-palette 컴포넌트의 hover**: `::after` 오버레이로 적용
 5. **weak variant 배경**: `var(--color-{name}-weak-bg)` 참조. rgba 하드코딩 금지
 6. **disabled**: `::after`에 `--color-interaction-disabled` 오버레이 (공통)
+7. **Focus ring**: `outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset);` — 절대 하드코딩 금지. 토큰은 `src/tokens/border.css`에 정의
+8. **`prefers-reduced-motion`**: 컴포넌트에 `@media (prefers-reduced-motion)` 블록 **추가 금지**. `src/tokens/motion.css`의 글로벌 규칙이 `--motion-duration-*`를 0ms로 만들어 transition을 자동 instant 처리한다. 예외는 keyframe `@animation`의 `animation-duration`만 — 글로벌 규칙이 animation엔 적용 안 됨
+9. **size 스펙은 root modifier에**: `.{prefix}--{size} { min-height, padding, font-size, line-height, font-weight, border-radius }` 형태. 하위 요소에 사이즈별 변형이 필요하면 별도 element modifier(`.{prefix}__label--sm` 등) 사용 — validator가 size rule로 오인하지 않게
+10. **주석에 `.dds-{prefix}--{word}` 문자열 금지**: validator regex가 주석 안의 클래스명을 실제 selector로 착각해 그 다음 CSS 블록을 해당 사이즈로 잘못 매칭할 수 있음
 
 ---
 

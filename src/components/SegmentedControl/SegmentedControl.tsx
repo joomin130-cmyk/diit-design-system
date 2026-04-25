@@ -9,7 +9,6 @@ import {
   type HTMLAttributes,
 } from "react";
 import type { ComponentMeta } from "../meta.js";
-import "./SegmentedControl.css";
 
 // ── Spec ──────────────────────────────────────────────────────
 export const meta = {
@@ -22,8 +21,8 @@ export const meta = {
     size: {
       description: "높이와 텍스트 크기를 결정한다",
       options: {
-        small: "밀집된 UI. 32px 높이",
-        large: "여유 있는 UI. 40px 높이",
+        small: "밀집된 UI. 36px 높이",
+        large: "여유 있는 UI. 44px 높이",
       },
     },
     alignment: {
@@ -65,28 +64,28 @@ export const meta = {
   },
   sizes: {
     small: {
-      typography: "body.sm.medium",
-      height: 32,
-      padding: { vertical: "spacing.2", horizontal: "spacing.2" },
+      typography: "sub-body.sm.medium",
+      height: 36,
+      padding: { vertical: "spacing.4", horizontal: "spacing.4" },
       itemPadding: { vertical: "spacing.0", horizontal: "spacing.12" },
-      indicatorInset: 2,
-      rationale: "밀집된 UI에서 사용. body.sm 크기",
+      indicatorInset: 4,
+      rationale: "밀집된 UI에서 사용. sub-body.sm 크기",
     },
     large: {
-      typography: "body.md.medium",
-      height: 40,
-      padding: { vertical: "spacing.2", horizontal: "spacing.2" },
+      typography: "body.sm.medium",
+      height: 44,
+      padding: { vertical: "spacing.4", horizontal: "spacing.4" },
       itemPadding: { vertical: "spacing.0", horizontal: "spacing.16" },
-      indicatorInset: 2,
-      rationale: "여유 있는 UI에서 사용. body.md 크기",
+      indicatorInset: 4,
+      rationale: "여유 있는 UI에서 사용. body.sm 크기",
     },
   },
   motion: {
     indicator: {
-      duration: "duration.normal",
-      easing: "easing.spring",
+      duration: "duration.slow",
+      easing: "easing.decelerate",
       rationale:
-        "인디케이터 슬라이딩은 spring easing으로 자연스럽고 쫀득한 전환. 160ms",
+        "인디케이터 슬라이딩은 decelerate easing + slow duration으로 부드럽게 감속하며 안착. 오버슈트 없음. 300ms",
     },
     press: {
       scale: "scale.press-sm",
@@ -95,9 +94,9 @@ export const meta = {
       rationale: "아이템 클릭 시 작은 scale 피드백",
     },
     release: {
-      duration: "duration.expressive",
-      easing: "easing.spring",
-      rationale: "복귀는 느리고 탄성적",
+      duration: "duration.slow",
+      easing: "easing.decelerate",
+      rationale: "복귀는 부드럽게 감속. 300ms",
     },
   },
   anatomy: {
